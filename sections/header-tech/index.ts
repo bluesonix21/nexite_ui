@@ -60,8 +60,9 @@ import {
  */
 export const headerTechComponent: NexiteComponent<HeaderTechProps> = {
   id: 'nx-sections-header-tech',
-  name: 'Header Tech',
   label: 'Header – Tech',
+  icon: 'header',
+  version: '1.0.0',
   category: 'sections',
   description: 'Technology-focused header with developer features and terminal mode',
   
@@ -313,6 +314,8 @@ const response = await api.query({
   
   // AI Integration Metadata
   ai: {
+    description: 'Technology-focused header with developer features, terminal mode, matrix effects, and modern tech aesthetics for tech companies and developer tools.',
+    difficulty: 'intermediate',
     keywords: [
       'technology', 'software', 'developer-focused', 'technical', 'coding', 'innovation', 'cyber',
       'terminal', 'command-line', 'matrix', 'cyberpunk', 'hologram', 'api', 'github', 'command-palette',

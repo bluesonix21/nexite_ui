@@ -1,0 +1,60 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "declaration": true,
+    "declarationMap": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@nexite/types": ["./types.ts"],
+      "@nexite/types/*": ["./*/types.ts"],
+      "@nexite/content": ["./content"],
+      "@nexite/content/*": ["./content/*"],
+      "@nexite/sections": ["./sections"],
+      "@nexite/sections/*": ["./sections/*"],
+      "@nexite/forms": ["./forms"],
+      "@nexite/forms/*": ["./forms/*"],
+      "@nexite/navigation": ["./navigation"],
+      "@nexite/navigation/*": ["./navigation/*"],
+      "@nexite/interactive": ["./interactive"],
+      "@nexite/interactive/*": ["./interactive/*"],
+      "@nexite/dashboards": ["./dashboards"],
+      "@nexite/dashboards/*": ["./dashboards/*"],
+      "@nexite/media": ["./media"],
+      "@nexite/media/*": ["./media/*"],
+      "@nexite/layout": ["./layout"],
+      "@nexite/layout/*": ["./layout/*"],
+      "@nexite/ecommerce": ["./ecommerce"],
+      "@nexite/ecommerce/*": ["./ecommerce/*"],
+      "@nexite/ui-elements": ["./ui-elements"],
+      "@nexite/ui-elements/*": ["./ui-elements/*"],
+      "@nexite/data": ["./data"],
+      "@nexite/data/*": ["./data/*"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.config.ts",
+    "**/*.config.js",
+    "ecommerce/hooks/**"
+  ]
+}

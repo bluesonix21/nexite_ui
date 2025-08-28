@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../layout/index.ts"],"names":[],"mappings":";AAQA,IAAO,iBAAQ","file":"index.js","sourcesContent":["/**\n * Layout Category Components\n * Grid systems, containers, and layout utilities\n * \n * Note: Currently empty - placeholder for future layout components\n */\n\n// Export empty object to make this a valid module\nexport default {};"]}

@@ -1,0 +1,122 @@
+{
+  "name": "@nexite/ui",
+  "version": "1.0.0",
+  "description": "Modern UI components library with TypeScript support",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./content": {
+      "types": "./dist/content/index.d.ts",
+      "import": "./dist/content/index.js",
+      "default": "./dist/content/index.js"
+    },
+    "./sections": {
+      "types": "./dist/sections/index.d.ts",
+      "import": "./dist/sections/index.js",
+      "default": "./dist/sections/index.js"
+    },
+    "./forms": {
+      "types": "./dist/forms/index.d.ts",
+      "import": "./dist/forms/index.js",
+      "default": "./dist/forms/index.js"
+    },
+    "./navigation": {
+      "types": "./dist/navigation/index.d.ts",
+      "import": "./dist/navigation/index.js",
+      "default": "./dist/navigation/index.js"
+    },
+    "./interactive": {
+      "types": "./dist/interactive/index.d.ts",
+      "import": "./dist/interactive/index.js",
+      "default": "./dist/interactive/index.js"
+    },
+    "./dashboards": {
+      "types": "./dist/dashboards/index.d.ts",
+      "import": "./dist/dashboards/index.js",
+      "default": "./dist/dashboards/index.js"
+    },
+    "./media": {
+      "types": "./dist/media/index.d.ts",
+      "import": "./dist/media/index.js",
+      "default": "./dist/media/index.js"
+    },
+    "./layout": {
+      "types": "./dist/layout/index.d.ts",
+      "import": "./dist/layout/index.js",
+      "default": "./dist/layout/index.js"
+    },
+    "./ecommerce": {
+      "types": "./dist/ecommerce/index.d.ts",
+      "import": "./dist/ecommerce/index.js",
+      "default": "./dist/ecommerce/index.js"
+    },
+    "./ui-elements": {
+      "types": "./dist/ui-elements/index.d.ts",
+      "import": "./dist/ui-elements/index.js",
+      "default": "./dist/ui-elements/index.js"
+    },
+    "./data": {
+      "types": "./dist/data/index.d.ts",
+      "import": "./dist/data/index.js",
+      "default": "./dist/data/index.js"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "node validate-components.js",
+    "validate:components": "tsx scripts/validate-components.ts",
+    "registry:report": "tsx scripts/registry-report.ts",
+    "docs:sync": "tsx scripts/sync-docs.ts",
+    "ci": "npm run typecheck && npm run lint && npm run validate:components",
+    "prepublishOnly": "npm run ci && npm run build"
+  },
+  "keywords": [
+    "ui",
+    "components",
+    "typescript",
+    "react",
+    "nexite"
+  ],
+  "author": "Nexite Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.45.0",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-plugin-react": "^7.33.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "fast-glob": "^3.3.2",
+    "prettier": "^3.0.0",
+    "tsconfig-paths": "^4.2.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

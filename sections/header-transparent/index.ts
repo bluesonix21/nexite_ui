@@ -59,8 +59,9 @@ import {
  */
 export const headerTransparentComponent: NexiteComponent<HeaderTransparentProps> = {
   id: 'nx-sections-header-transparent',
-  name: 'Header Transparent',
   label: 'Header – Transparent',
+  icon: 'header',
+  version: '1.0.0',
   category: 'sections',
   description: 'Transparent and glassmorphism header for modern designs',
   
@@ -251,6 +252,8 @@ export const headerTransparentComponent: NexiteComponent<HeaderTransparentProps>
   
   // AI Integration Metadata
   ai: {
+    description: 'Transparent and glassmorphism header with backdrop blur effects, perfect for hero sections and modern designs with video or image backgrounds.',
+    difficulty: 'intermediate',
     keywords: [
       'transparent', 'overlay', 'hero-friendly', 'floating', 'minimal-interference', 'glassmorphic',
       'glassmorphism', 'glass-effect', 'frosted-effect', 'blur-effect', 'backdrop-blur', 'transparency',

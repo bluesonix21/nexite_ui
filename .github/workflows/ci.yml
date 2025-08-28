@@ -1,0 +1,196 @@
+name: 🔒 Quality Gates (Unskippable)
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '18'
+
+jobs:
+  # QUALITY GATE 1: Type Safety
+  typecheck:
+    name: 🔍 Type Safety
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: ⚡ Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🔍 Run TypeScript type checking
+        run: npm run typecheck
+
+  # QUALITY GATE 2: Code Quality
+  lint:
+    name: 🧹 Code Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: ⚡ Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🧹 Run ESLint
+        run: npm run lint
+
+      - name: 🎨 Check code formatting
+        run: npm run format:check
+
+  # QUALITY GATE 3: Component Validation (CRITICAL - CANNOT BE SKIPPED)
+  validate-components:
+    name: 🛡️ Component Schema Validation
+    runs-on: ubuntu-latest
+    needs: [typecheck] # Ensure types are valid first
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: ⚡ Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🛡️ Validate component schemas
+        run: npm run validate:components
+        id: validation
+
+      - name: 📊 Generate registry report
+        run: npm run registry:report
+        if: always() # Always run to show component stats
+
+      - name: 📋 Show component registry
+        run: |
+          echo "## 📊 Component Registry Report" >> $GITHUB_STEP_SUMMARY
+          if [ -f "docs/registry.md" ]; then
+            cat docs/registry.md >> $GITHUB_STEP_SUMMARY
+          fi
+        if: always()
+
+      # CRITICAL: This step cannot be bypassed
+      - name: 🚨 Enforce validation success
+        if: failure()
+        run: |
+          echo "::error::Component validation failed! This is a critical quality gate."
+          echo "::error::Please fix the validation errors before proceeding."
+          echo "::error::Run 'npm run validate:components' locally to see detailed errors."
+          exit 1
+
+  # QUALITY GATE 4: Documentation Sync
+  docs-sync:
+    name: 📚 Documentation Sync
+    runs-on: ubuntu-latest
+    needs: [validate-components]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: ⚡ Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 📚 Sync documentation
+        run: npm run docs:sync
+
+      - name: 🔄 Check for documentation changes
+        id: verify-changed-files
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "changed=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 📤 Commit updated docs
+        if: steps.verify-changed-files.outputs.changed == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add README.md docs/
+          git commit -m "docs: auto-update component registry [skip ci]" || exit 0
+          git push
+
+  # COMBINED QUALITY GATE: All checks must pass
+  quality-gates:
+    name: ✅ All Quality Gates
+    runs-on: ubuntu-latest
+    needs: [typecheck, lint, validate-components]
+    if: always()
+    steps:
+      - name: 🎯 Check all quality gates passed
+        if: |
+          needs.typecheck.result != 'success' ||
+          needs.lint.result != 'success' ||
+          needs.validate-components.result != 'success'
+        run: |
+          echo "::error::One or more quality gates failed!"
+          echo "::error::- Type checking: ${{ needs.typecheck.result }}"
+          echo "::error::- Code quality: ${{ needs.lint.result }}"  
+          echo "::error::- Component validation: ${{ needs.validate-components.result }}"
+          echo "::error::All quality gates must pass before merging."
+          exit 1
+
+      - name: 🎉 All quality gates passed
+        run: |
+          echo "::notice::All quality gates passed successfully!"
+          echo "✅ Type Safety" 
+          echo "✅ Code Quality"
+          echo "✅ Component Schema Validation"
+
+  # BUILD: Only run if all quality gates pass
+  build:
+    name: 🏗️ Build Library
+    runs-on: ubuntu-latest
+    needs: [quality-gates]
+    if: needs.quality-gates.result == 'success'
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: ⚡ Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🏗️ Build library
+        run: npm run build
+
+      - name: 📤 Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: dist/
+          retention-days: 30

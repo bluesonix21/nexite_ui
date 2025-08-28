@@ -58,6 +58,8 @@ import {
 export const headerCorporateComponent: NexiteComponent<HeaderCorporateProps> = {
   id: 'nx-sections-header-corporate',
   label: 'Header – Corporate',
+  icon: 'header',
+  version: '1.0.0',
   category: 'sections',
   description: 'Professional corporate header with enterprise features, mega menus, and business navigation for B2B companies and institutions',
   
@@ -358,6 +360,28 @@ export const headerCorporateComponent: NexiteComponent<HeaderCorporateProps> = {
       'Include press room for media relations',
       'Show career opportunities with job counts'
     ]
+  },
+  
+  // Preview configuration
+  preview: {
+    demoProps: {
+      logo: { text: 'Corporation' },
+      navigation: [
+        { label: 'Solutions', url: '/solutions' },
+        { label: 'Services', url: '/services' },
+        { label: 'About', url: '/about' }
+      ],
+      utility: {
+        contact: { label: 'Contact Sales', url: '/contact' }
+      },
+      topBar: {
+        show: true,
+        contact: {
+          phone: '+1 (800) 123-4567',
+          email: 'info@corporation.com'
+        }
+      }
+    }
   },
   
   // Preview configurations
