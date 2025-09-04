@@ -285,42 +285,6 @@ export const headerCreativeComponent: NexiteComponent<HeaderCreativeProps> = {
     }
   },
   
-  // Preview configurations
-  previews: [
-    {
-      name: 'Creative Agency',
-      demoProps: {
-        logo: { text: 'CreativeX', icon: '🎨' },
-        variant: 'playful',
-        style: 'vibrant',
-        theme: 'colorful',
-        animations: { enabled: true, background: 'blob' },
-        funElements: { emojiRain: true, mood: 'creative' }
-      }
-    },
-    {
-      name: 'Design Studio',
-      demoProps: {
-        logo: { text: 'DesignCo', icon: '✨' },
-        variant: 'artistic',
-        style: 'gradient',
-        theme: 'dark',
-        animations: { enabled: true, background: 'particles' },
-        colors: { animated: true, darkMode: true }
-      }
-    },
-    {
-      name: 'Minimal Creative',
-      demoProps: {
-        logo: { text: 'MinimalX', icon: '⚡' },
-        variant: 'minimalist',
-        style: 'monochrome',
-        theme: 'light',
-        animations: { enabled: false },
-        funElements: { emojiRain: false, mood: 'calm' }
-      }
-    }
-  ]
 };
 
 export default headerCreativeComponent;

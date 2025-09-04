@@ -115,8 +115,8 @@ export const layoutPresets: Record<string, CardLayout> = {
     type: 'list',
     columns: {
       mobile: 1,
-      tablet: 1,
-      desktop: 1
+      tablet: 2,
+      desktop: 3
     },
     gap: 'md',
     aspectRatio: 'landscape',
@@ -157,8 +157,8 @@ export const layoutPresets: Record<string, CardLayout> = {
     type: 'minimal',
     columns: {
       mobile: 1,
-      tablet: 1,
-      desktop: 1
+      tablet: 2,
+      desktop: 3
     },
     gap: 'xl',
     aspectRatio: 'auto',
@@ -171,8 +171,8 @@ export const layoutPresets: Record<string, CardLayout> = {
     type: 'timeline',
     columns: {
       mobile: 1,
-      tablet: 1,
-      desktop: 1
+      tablet: 2,
+      desktop: 3
     },
     gap: 'lg',
     aspectRatio: 'landscape',

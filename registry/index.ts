@@ -95,7 +95,7 @@ interface SearchResult {
 
 interface SearchOptions {
 	category?: string;
-	difficulty?: 'beginner' | 'intermediate' | 'advanced';
+	difficulty?: 'beginner' | 'intermediate' | 'advanced' | 'expert';
 	limit?: number;
 	minScore?: number;
 }

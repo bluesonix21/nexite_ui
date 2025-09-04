@@ -178,7 +178,7 @@ export const statsComponent: NexiteComponent<StatsProps> = {
     
     difficulty: 'intermediate',
     performance: 'optimized',
-    accessibility: 'AAA',
+    accessibility: 'AA',
     browserSupport: 'modern',
     
     related: [

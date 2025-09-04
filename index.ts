@@ -102,7 +102,7 @@ export const NEXITE_UI = {
   
   build: {
     target: 'es2020',
-    formats: ['esm', 'cjs'],
+    formats: ['esm'],
     bundler: 'tsup'
   }
 } as const;

@@ -389,42 +389,6 @@ export const headerEcommerceComponent: NexiteComponent<HeaderEcommerceProps> = {
     }
   },
   
-  // Preview configurations
-  previews: [
-    {
-      name: 'Fashion Store',
-      demoProps: {
-        logo: { text: 'StyleHub', badge: { text: 'SALE', color: 'red' } },
-        variant: 'default',
-        style: 'modern',
-        theme: 'light',
-        cart: { count: 3, total: '$149.99' },
-        promo: { text: '50% OFF Spring Collection!', type: 'sale' }
-      }
-    },
-    {
-      name: 'Electronics Store',
-      demoProps: {
-        logo: { text: 'TechMart', type: 'text' },
-        variant: 'mega',
-        style: 'classic',
-        theme: 'dark',
-        cart: { count: 1, total: '$299.99' },
-        showDepartments: true
-      }
-    },
-    {
-      name: 'Luxury Boutique',
-      demoProps: {
-        logo: { text: 'LuxeStyle', type: 'text' },
-        variant: 'minimal',
-        style: 'luxury',
-        theme: 'brand',
-        cart: { count: 0, total: '$0.00' },
-        promo: null
-      }
-    }
-  ]
 };
 
 export default headerEcommerceComponent;

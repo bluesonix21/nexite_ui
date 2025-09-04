@@ -9,10 +9,8 @@ import {
   styleVariants, 
   sizeVariants,
   aspectRatioClasses,
-  spacingPresets,
   paddingPresets,
   maxWidthClasses,
-  animationPresets,
   gridColumns,
   dateFormats
 } from './variants';
@@ -124,12 +122,12 @@ function generateTags(post: BlogPost, showTags: boolean, styleConfig: any): stri
 /**
  * Generates engagement stats HTML
  */
-function generateEngagementStats(post: BlogPost, showEngagement: boolean, styleConfig: any): string {
+function generateEngagementStats(post: BlogPost, showEngagement: boolean, styleConfig: any, displayOptions: { showViews?: boolean; showComments?: boolean; showLikes?: boolean }): string {
   if (!showEngagement) return '';
   
   const stats = [];
   
-  if (props.showViews && post.views) {
+  if (displayOptions.showViews && post.views) {
     stats.push(`
       <span class="flex items-center gap-1 ${styleConfig.meta}">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -141,7 +139,7 @@ function generateEngagementStats(post: BlogPost, showEngagement: boolean, styleC
     `);
   }
   
-  if (props.showComments && post.comments) {
+  if (displayOptions.showComments && post.comments) {
     stats.push(`
       <span class="flex items-center gap-1 ${styleConfig.meta}">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -152,7 +150,7 @@ function generateEngagementStats(post: BlogPost, showEngagement: boolean, styleC
     `);
   }
   
-  if (props.showLikes && post.likes) {
+  if (displayOptions.showLikes && post.likes) {
     stats.push(`
       <span class="flex items-center gap-1 ${styleConfig.meta}">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -271,7 +269,7 @@ function generateBlogCard(post: BlogPost, props: BlogPostCardsProps, layoutConfi
         
         ${generateTags(post, props.showTags || false, styleConfig)}
         
-        ${generateEngagementStats(post, props.showEngagement || false, styleConfig)}
+        ${generateEngagementStats(post, props.showEngagement || false, styleConfig, { showViews: props.showViews, showComments: props.showComments, showLikes: props.showLikes })}
         
         <div class="${layoutConfig.footer}">
           ${generateReadMore(post, props, styleConfig)}

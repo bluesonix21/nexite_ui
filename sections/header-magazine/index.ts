@@ -379,69 +379,6 @@ export const headerMagazineComponent: NexiteComponent<HeaderMagazineProps> = {
     }
   },
   
-  // Preview configurations
-  previews: [
-    {
-      name: 'Tech News',
-      demoProps: {
-        variant: 'modern',
-        style: 'light',
-        logo: { text: 'TechDaily', tagline: 'Future of Technology' },
-        categories: [
-          { name: 'AI & ML', url: '/ai', icon: '🤖', count: 234, featured: true },
-          { name: 'Startups', url: '/startups', icon: '🚀', count: 189 },
-          { name: 'Gadgets', url: '/gadgets', icon: '📱', count: 156 }
-        ],
-        trending: {
-          enabled: true,
-          articles: [
-            { title: 'AI Breakthrough in Healthcare', category: 'AI & ML', views: 15234 },
-            { title: 'Startup Raises $50M Series A', category: 'Startups', views: 12890 }
-          ]
-        },
-        newsletter: { enabled: true, subscriberCount: '125,000' }
-      }
-    },
-    {
-      name: 'Classic Newspaper',
-      demoProps: {
-        variant: 'newspaper',
-        style: 'sepia',
-        logo: { text: 'The Herald', tagline: 'Established 1892' },
-        breakingNews: {
-          enabled: true,
-          items: [
-            { text: 'Election results announced', time: '10 min ago' },
-            { text: 'Market reaches all-time high', time: '1 hour ago' }
-          ]
-        },
-        weather: { enabled: true, location: 'New York', temperature: '68°F' },
-        dateDisplay: { enabled: true, format: 'long' }
-      }
-    },
-    {
-      name: 'Lifestyle Blog',
-      demoProps: {
-        variant: 'minimal',
-        style: 'colorful',
-        logo: { text: 'LifeStyle', tagline: 'Live Better' },
-        categories: [
-          { name: 'Fashion', url: '/fashion', icon: '👗', count: 345 },
-          { name: 'Food', url: '/food', icon: '🍳', count: 234 },
-          { name: 'Travel', url: '/travel', icon: '✈️', count: 189 }
-        ],
-        social: [
-          { platform: 'Instagram', followers: '500K' },
-          { platform: 'Pinterest', followers: '200K' }
-        ],
-        featuredContent: {
-          enabled: true,
-          title: '10 Must-Visit Destinations in 2024',
-          type: 'article'
-        }
-      }
-    }
-  ]
 };
 
 export default headerMagazineComponent;

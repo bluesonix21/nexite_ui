@@ -7,7 +7,6 @@ import {
   sampleMetrics, 
   sampleCharts, 
   samplePerformance, 
-  sampleFunnel,
   generateEventStream 
 } from './variants';
 
@@ -95,8 +94,7 @@ export const fullRealtimeAnalytics: RealtimeAnalyticsDashboardProps = {
       config: {
         showLegend: true,
         showGrid: true,
-        smooth: true,
-        animated: true
+        smooth: true
       },
       refreshRate: 1000,
       maxDataPoints: 60,

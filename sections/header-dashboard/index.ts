@@ -387,42 +387,6 @@ export const headerDashboardComponent: NexiteComponent<HeaderDashboardProps> = {
     }
   },
   
-  // Preview configurations
-  previews: [
-    {
-      name: 'SaaS Dashboard',
-      demoProps: {
-        logo: { text: 'Analytics Pro', icon: '📊' },
-        variant: 'default',
-        style: 'light',
-        theme: 'blue',
-        user: { name: 'Admin User', role: 'Administrator' },
-        notifications: { count: 5, enabled: true }
-      }
-    },
-    {
-      name: 'Dark Admin Panel',
-      demoProps: {
-        logo: { text: 'AdminCore', icon: '⚡' },
-        variant: 'compact',
-        style: 'dark',
-        theme: 'purple',
-        user: { name: 'Manager', role: 'Manager' },
-        search: { enabled: true, global: true }
-      }
-    },
-    {
-      name: 'Enterprise System',
-      demoProps: {
-        logo: { text: 'Enterprise Hub', icon: '🏢' },
-        variant: 'enterprise',
-        style: 'glass',
-        theme: 'default',
-        user: { name: 'System Admin', role: 'Super Admin' },
-        apps: { enabled: true }
-      }
-    }
-  ]
 };
 
 export default headerDashboardComponent;

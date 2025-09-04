@@ -463,7 +463,7 @@ function formatValue(value, format, options) {
   }
   return String(value);
 }
-function generateMetricWidget(metric, style, theme) {
+function generateMetricWidget(metric, style) {
   const {
     label,
     value,
@@ -807,7 +807,7 @@ function generateActivityWidget(activity, style, theme) {
     showTimestamps,
     groupByDate
   } = activity;
-  const activityClass = activityStyles[activityStyle];
+  const activityClass = activityStyles[activityStyle || "feed"];
   return `
     <div class="${activityClass}">
       ${items.map((item, index) => `

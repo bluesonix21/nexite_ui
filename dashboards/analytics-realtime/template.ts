@@ -7,7 +7,6 @@ import {
   metricCardStyles, 
   statusIndicators, 
   performanceColors,
-  chartColorSchemes,
   animations
 } from './variants';
 
@@ -221,7 +220,7 @@ const generatePerformanceTable = (metrics: any[]): string => {
                   </span>
                 </td>
                 <td class="text-center py-3">
-                  <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full ${performanceColors[metric.health]}">
+                  <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full ${performanceColors[metric.health as keyof typeof performanceColors] || performanceColors.degraded}">
                     ${metric.health}
                   </span>
                 </td>
@@ -418,8 +417,7 @@ export const realtimeAnalyticsDashboardTemplate = (props: RealtimeAnalyticsDashb
     funnels = [],
     events = [],
     theme = 'light',
-    realtime = true,
-    animations: enableAnimations = true
+    realtime = true
   } = props;
   
   return `

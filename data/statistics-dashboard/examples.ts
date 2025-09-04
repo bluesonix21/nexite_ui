@@ -278,7 +278,7 @@ const salesWidgets: DashboardWidget[] = [
         },
         {
           name: '2024',
-          data: [78000, 85000, 82000, 91000, 98000, 105000, null, null, null, null, null, null]
+          data: [78000, 85000, 82000, 91000, 98000, 105000, 0, 0, 0, 0, 0, 0]
         }
       ],
       options: {
@@ -533,7 +533,7 @@ export const marketingDashboard = statisticsDashboardComponent.template({
     gap: 'lg'
   },
   theme: {
-    colorScheme: 'colorful',
+    colorScheme: 'light',
     primaryColor: '#8b5cf6'
   },
   showRefresh: true,
@@ -733,7 +733,7 @@ export const minimalDashboard = statisticsDashboardComponent.template({
     gap: 'sm'
   },
   theme: {
-    colorScheme: 'monochrome'
+    colorScheme: 'dark'
   },
   showHeader: false,
   showFilters: false,

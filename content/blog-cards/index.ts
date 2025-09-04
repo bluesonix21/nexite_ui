@@ -84,7 +84,7 @@ export const blogCardsComponent: NexiteComponent<BlogCardsProps> = {
     
     difficulty: 'intermediate',
     performance: 'optimized',
-    accessibility: 'AAA',
+    accessibility: 'AA',
     browserSupport: 'modern',
     
     related: [],

@@ -3,10 +3,12 @@ import { defineConfig } from 'tsup'
 export default defineConfig({
   entry: {
     // Main entry point
-    'index': 'types.ts',
+    'index': 'index.ts',
+    // Registry system
+    'registry/index': 'registry/index.ts',
     // Module-specific entry points
     'content/index': 'content/index.ts',
-    // 'sections/index': 'sections/index.ts', // Temporarily disabled due to import issues
+    'sections/index': 'sections/index.ts',
     'forms/index': 'forms/index.ts',
     'navigation/index': 'navigation/index.ts',
     'interactive/index': 'interactive/index.ts',
@@ -24,6 +26,6 @@ export default defineConfig({
   splitting: false,
   sourcemap: true,
   minify: false,
-  external: ['react', 'react-dom', 'react-query', '@tanstack/react-query'],
+  external: [],
   treeshake: true
 })

@@ -289,7 +289,6 @@ export const realtimeAnalyticsDashboardComponent: NexiteComponent<RealtimeAnalyt
             showLegend: true,
             showGrid: true,
             smooth: true,
-            animated: true,
             gradient: true
           },
           refreshRate: 1000,

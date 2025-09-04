@@ -268,9 +268,9 @@ function generateOverlay(item, showOverlay) {
     </div>
   `;
 }
-function generateGridItem(item, props2, index) {
-  const spanClasses = getSpanClasses(item, props2.variant || "magazine");
-  const animationClass = itemAnimations[props2.animation || "subtle"];
+function generateGridItem(item, props, index) {
+  const spanClasses = getSpanClasses(item, props.variant || "magazine");
+  const animationClass = itemAnimations[props.animation || "subtle"];
   const alignmentClasses = {
     "top-left": "items-start justify-start text-left",
     "top-right": "items-start justify-end text-right",
@@ -285,13 +285,13 @@ function generateGridItem(item, props2, index) {
     <${wrapperTag} ${wrapperAttrs}
       class="group relative overflow-hidden rounded-xl lg:rounded-2xl ${spanClasses} ${animationClass} ${item.className || ""}"
       data-bento-item="${item.id}"
-      ${props2.lazyLoad ? 'data-lazy="true"' : ""}
+      ${props.lazyLoad ? 'data-lazy="true"' : ""}
     >
       <div class="relative w-full h-full min-h-[200px] lg:min-h-[250px] ${bgColor}">
         ${item.image ? `
           <img src="${item.image}" alt="${item.title}" 
             class="absolute inset-0 w-full h-full object-cover"
-            ${props2.lazyLoad ? 'loading="lazy"' : ""} />
+            ${props.lazyLoad ? 'loading="lazy"' : ""} />
         ` : item.video ? `
           <video class="absolute inset-0 w-full h-full object-cover" 
             autoplay muted loop playsinline>
@@ -306,7 +306,7 @@ function generateGridItem(item, props2, index) {
           </div>
         ` : ""}
         
-        ${!props2.showOverlay && (item.title || item.description) ? `
+        ${!props.showOverlay && (item.title || item.description) ? `
           <div class="absolute inset-0 flex flex-col ${alignmentClasses[item.align || "bottom-left"]} p-4 lg:p-6 
             bg-gradient-to-t from-black/60 via-black/20 to-transparent">
             ${item.category ? `
@@ -326,25 +326,25 @@ function generateGridItem(item, props2, index) {
           </div>
         ` : ""}
         
-        ${generateOverlay(item, props2.showOverlay || false)}
+        ${generateOverlay(item, props.showOverlay || false)}
       </div>
     </${wrapperTag}>
   `;
 }
-function generateFilters(props2) {
-  if (!props2.filters?.enabled) return "";
+function generateFilters(props) {
+  if (!props.filters?.enabled) return "";
   return `
     <div class="flex flex-wrap items-center gap-2 mb-8">
       <button 
         class="px-4 py-2 text-sm font-medium rounded-full transition-colors
-          ${!props2.filters.activeCategory ? "bg-primary text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
+          ${!props.filters.activeCategory ? "bg-primary text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
         data-filter="all">
         All
       </button>
-      ${props2.filters.categories.map((cat) => `
+      ${props.filters.categories.map((cat) => `
         <button 
           class="px-4 py-2 text-sm font-medium rounded-full transition-colors
-            ${props2.filters?.activeCategory === cat ? "bg-primary text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
+            ${props.filters?.activeCategory === cat ? "bg-primary text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
           data-filter="${cat}">
           ${cat}
         </button>
@@ -352,14 +352,14 @@ function generateFilters(props2) {
     </div>
   `;
 }
-function bentoGridTemplate(props2) {
-  const variant = props2.variant || "magazine";
-  const style = props2.style || "modern";
-  const animation = props2.animation || "subtle";
-  const gap = props2.gap || "normal";
-  const columns = props2.columns || 4;
-  const maxWidth = props2.maxWidth || "xl";
-  const padding = props2.padding || "md";
+function bentoGridTemplate(props) {
+  const variant = props.variant || "magazine";
+  const style = props.style || "modern";
+  const animation = props.animation || "subtle";
+  const gap = props.gap || "normal";
+  const columns = props.columns || 4;
+  const maxWidth = props.maxWidth || "xl";
+  const padding = props.padding || "md";
   const layoutConfig = layoutVariants[variant];
   const styleConfig = styleVariants[style];
   const animationConfig = animationVariants[animation];
@@ -386,39 +386,39 @@ function bentoGridTemplate(props2) {
     6: "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
   };
   return `
-    <section id="${props2.sectionId || "bento-grid"}" 
+    <section id="${props.sectionId || "bento-grid"}" 
       class="${layoutConfig.container} ${styleConfig.container} ${animationConfig.container} 
-        ${paddingClasses[padding]} ${props2.containerClassName || ""}">
+        ${paddingClasses[padding]} ${props.containerClassName || ""}">
       
       <div class="${maxWidthClasses4[maxWidth]} mx-auto">
-        ${props2.title || props2.description ? `
+        ${props.title || props.description ? `
           <div class="mb-8 lg:mb-12 text-center">
-            ${props2.title ? `
+            ${props.title ? `
               <h2 class="text-3xl lg:text-4xl font-bold mb-4">
-                ${props2.title}
+                ${props.title}
               </h2>
             ` : ""}
-            ${props2.description ? `
+            ${props.description ? `
               <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                ${props2.description}
+                ${props.description}
               </p>
             ` : ""}
           </div>
         ` : ""}
         
-        ${generateFilters(props2)}
+        ${generateFilters(props)}
         
-        <div class="grid ${gridColumns2[columns]} ${gapClass} ${props2.masonry ? "auto-rows-auto" : "auto-rows-fr"} 
-          ${props2.gridClassName || ""}">
-          ${props2.items.map((item, index) => generateGridItem(item, props2)).join("")}
+        <div class="grid ${gridColumns2[columns]} ${gapClass} ${props.masonry ? "auto-rows-auto" : "auto-rows-fr"} 
+          ${props.gridClassName || ""}">
+          ${props.items.map((item, index) => generateGridItem(item, props)).join("")}
         </div>
         
-        ${props2.viewAll ? `
+        ${props.viewAll ? `
           <div class="mt-12 text-center">
-            <a href="${props2.viewAll.href}" 
+            <a href="${props.viewAll.href}" 
               class="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium 
                 bg-primary text-white rounded-full hover:bg-primary-dark transition-colors">
-              ${props2.viewAll.text}
+              ${props.viewAll.text}
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
                   d="M9 5l7 7-7 7" />
@@ -866,8 +866,8 @@ var layoutPresets = {
     type: "list",
     columns: {
       mobile: 1,
-      tablet: 1,
-      desktop: 1
+      tablet: 2,
+      desktop: 3
     },
     gap: "md",
     aspectRatio: "landscape",
@@ -905,8 +905,8 @@ var layoutPresets = {
     type: "minimal",
     columns: {
       mobile: 1,
-      tablet: 1,
-      desktop: 1
+      tablet: 2,
+      desktop: 3
     },
     gap: "xl",
     aspectRatio: "auto",
@@ -918,8 +918,8 @@ var layoutPresets = {
     type: "timeline",
     columns: {
       mobile: 1,
-      tablet: 1,
-      desktop: 1
+      tablet: 2,
+      desktop: 3
     },
     gap: "lg",
     aspectRatio: "landscape",
@@ -1450,7 +1450,8 @@ function generateCardImage(post, style, layout) {
     landscape: "aspect-[4/3]",
     auto: ""
   };
-  const aspectClass = aspectClasses[layout.aspectRatio || "video"];
+  const aspectRatio = layout.aspectRatio || "video";
+  const aspectClass = aspectClasses[aspectRatio];
   const sizeClasses = {
     sm: "h-32",
     md: "h-48",
@@ -1458,7 +1459,8 @@ function generateCardImage(post, style, layout) {
     full: "h-full",
     cover: "h-80"
   };
-  const sizeClass = style.imageSize === "full" || style.imageSize === "cover" ? sizeClasses[style.imageSize] : "";
+  const imageSize = style.imageSize;
+  const sizeClass = (imageSize === "full" || imageSize === "cover") && sizeClasses[imageSize] ? sizeClasses[imageSize] : "";
   return `
     <div class="relative overflow-hidden ${aspectClass} ${sizeClass} ${style.imagePosition === "left" || style.imagePosition === "right" ? "flex-shrink-0 w-1/3" : ""}">
       <img src="${image}" alt="${post.title}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
@@ -1470,7 +1472,7 @@ function generateCardImage(post, style, layout) {
     </div>
   `;
 }
-function generateBlogCard(post, props2, index, isFeatured = false) {
+function generateBlogCard(post, props, index, isFeatured = false) {
   const {
     layout = { type: "grid" },
     style = { variant: "modern" },
@@ -1478,7 +1480,7 @@ function generateBlogCard(post, props2, index, isFeatured = false) {
     interaction = { clickable: true },
     animation = { enabled: true },
     theme = "light"
-  } = props2;
+  } = props;
   const themeConfig = themeConfigs[theme] || themeConfigs.light;
   const cardClass = cardVariantStyles[style.variant || "modern"];
   const hoverClass = hoverEffectStyles[style.hoverEffect || "lift"];
@@ -1680,7 +1682,8 @@ function generatePagination(pagination, theme) {
     center: "justify-center",
     right: "justify-end"
   };
-  const alignmentClass = alignmentClasses[pagination.alignment || "center"];
+  const alignment = pagination.alignment || "center";
+  const alignmentClass = alignmentClasses[alignment];
   if (pagination.type === "loadmore") {
     return `
       <div class="flex ${alignmentClass} mt-12">
@@ -1717,15 +1720,13 @@ function generatePagination(pagination, theme) {
     </div>
   `;
 }
-var blogCardsTemplate = (props2) => {
+var blogCardsTemplate = (props) => {
   const {
     posts,
     title,
     subtitle,
     description,
     layout = { type: "grid" },
-    style = { variant: "modern" },
-    display = {},
     interaction = { clickable: true },
     filters,
     pagination,
@@ -1736,7 +1737,7 @@ var blogCardsTemplate = (props2) => {
     containerClassName = "",
     sectionId = "blog-section",
     className = ""
-  } = props2;
+  } = props;
   const themeConfig = themeConfigs[theme] || themeConfigs.light;
   const getGridClasses = () => {
     const { columns = { mobile: 1, tablet: 2, desktop: 3 } } = layout;
@@ -1843,13 +1844,13 @@ var blogCardsTemplate = (props2) => {
             ${!loading && posts ? `
               ${layout.type === "list" ? `
                 <div class="space-y-${layout.gap === "sm" ? "4" : layout.gap === "lg" ? "8" : "6"}">
-                  ${posts.map((post, index) => generateBlogCard(post, props2, index)).join("")}
+                  ${posts.map((post, index) => generateBlogCard(post, props, index)).join("")}
                 </div>
               ` : layout.type === "masonry" ? `
                 <div class="columns-1 sm:columns-2 lg:columns-${layout.columns?.desktop || 3} ${gapClass}">
                   ${posts.map((post, index) => `
                     <div class="break-inside-avoid mb-${layout.gap === "sm" ? "4" : layout.gap === "lg" ? "8" : "6"}">
-                      ${generateBlogCard(post, props2, index)}
+                      ${generateBlogCard(post, props, index)}
                     </div>
                   `).join("")}
                 </div>
@@ -1861,7 +1862,7 @@ var blogCardsTemplate = (props2) => {
                       <div class="relative ${index % 2 === 0 ? "lg:pr-1/2" : "lg:pl-1/2 lg:ml-auto"}">
                         <div class="absolute left-1/2 w-4 h-4 bg-primary rounded-full -translate-x-1/2"></div>
                         <div class="${index % 2 === 0 ? "lg:pr-8" : "lg:pl-8"}">
-                          ${generateBlogCard(post, props2, index)}
+                          ${generateBlogCard(post, props, index)}
                         </div>
                       </div>
                     `).join("")}
@@ -1869,12 +1870,12 @@ var blogCardsTemplate = (props2) => {
                 </div>
               ` : layout.type === "magazine" && layout.featuredFirst && posts.length > 0 ? `
                 <div class="grid ${getGridClasses()} ${gapClass}">
-                  ${generateBlogCard(posts[0], props2, 0, true)}
-                  ${posts.slice(1).map((post, index) => generateBlogCard(post, props2, index + 1)).join("")}
+                  ${generateBlogCard(posts[0], props, 0, true)}
+                  ${posts.slice(1).map((post, index) => generateBlogCard(post, props, index + 1)).join("")}
                 </div>
               ` : `
                 <div class="grid ${getGridClasses()} ${gapClass}">
-                  ${posts.map((post, index) => generateBlogCard(post, props2, index, layout.featuredFirst && index === 0)).join("")}
+                  ${posts.map((post, index) => generateBlogCard(post, props, index, layout.featuredFirst && index === 0)).join("")}
                 </div>
               `}
             ` : ""}
@@ -2942,13 +2943,13 @@ function generateAuthorInfo(post, showAuthor, styleConfig) {
     </div>
   `;
 }
-function generatePostMeta(post, props2, styleConfig) {
+function generatePostMeta(post, props, styleConfig) {
   const metaItems = [];
-  if (props2.showAuthor && post.author) {
+  if (props.showAuthor && post.author) {
     metaItems.push(generateAuthorInfo(post, true, styleConfig));
   }
-  if (props2.showDate && post.publishedAt) {
-    const dateFormat = props2.dateFormat || "relative";
+  if (props.showDate && post.publishedAt) {
+    const dateFormat = props.dateFormat || "relative";
     const formattedDate = dateFormats[dateFormat] ? dateFormats[dateFormat](post.publishedAt) : new Date(post.publishedAt).toLocaleDateString();
     metaItems.push(`
       <time datetime="${post.publishedAt}" class="${styleConfig.date}">
@@ -2956,7 +2957,7 @@ function generatePostMeta(post, props2, styleConfig) {
       </time>
     `);
   }
-  if (props2.showReadingTime && post.readingTime) {
+  if (props.showReadingTime && post.readingTime) {
     metaItems.push(`
       <span class="${styleConfig.readingTime}">
         ${post.readingTime} min read
@@ -2965,7 +2966,7 @@ function generatePostMeta(post, props2, styleConfig) {
   }
   if (metaItems.length === 0) return "";
   return `
-    <div class="${layoutVariants2[props2.layout || "grid"].meta}">
+    <div class="${layoutVariants2[props.layout || "grid"].meta}">
       ${metaItems.join(`
         <span class="text-gray-300 dark:text-gray-600">\u2022</span>
       `)}
@@ -2991,10 +2992,10 @@ function generateTags(post, showTags, styleConfig) {
     </div>
   `;
 }
-function generateEngagementStats(post, showEngagement, styleConfig) {
+function generateEngagementStats(post, showEngagement, styleConfig, displayOptions) {
   if (!showEngagement) return "";
   const stats = [];
-  if (props.showViews && post.views) {
+  if (displayOptions.showViews && post.views) {
     stats.push(`
       <span class="flex items-center gap-1 ${styleConfig.meta}">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3005,7 +3006,7 @@ function generateEngagementStats(post, showEngagement, styleConfig) {
       </span>
     `);
   }
-  if (props.showComments && post.comments) {
+  if (displayOptions.showComments && post.comments) {
     stats.push(`
       <span class="flex items-center gap-1 ${styleConfig.meta}">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3015,7 +3016,7 @@ function generateEngagementStats(post, showEngagement, styleConfig) {
       </span>
     `);
   }
-  if (props.showLikes && post.likes) {
+  if (displayOptions.showLikes && post.likes) {
     stats.push(`
       <span class="flex items-center gap-1 ${styleConfig.meta}">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3032,9 +3033,9 @@ function generateEngagementStats(post, showEngagement, styleConfig) {
     </div>
   `;
 }
-function generatePostImage(post, props2, layoutConfig, sizeConfig) {
-  if (!props2.showImages || !post.image) return "";
-  const aspectRatio = props2.imageAspectRatio || "16:9";
+function generatePostImage(post, props, layoutConfig, sizeConfig) {
+  if (!props.showImages || !post.image) return "";
+  const aspectRatio = props.imageAspectRatio || "16:9";
   const aspectClass = aspectRatioClasses[aspectRatio];
   return `
     <div class="${layoutConfig.imageContainer}">
@@ -3043,7 +3044,7 @@ function generatePostImage(post, props2, layoutConfig, sizeConfig) {
         class="${layoutConfig.image} ${aspectClass} ${sizeConfig.image}"
         ${post.image.width ? `width="${post.image.width}"` : ""}
         ${post.image.height ? `height="${post.image.height}"` : ""}
-        ${props2.enableLazyLoading ? 'loading="lazy"' : ""}>
+        ${props.enableLazyLoading ? 'loading="lazy"' : ""}>
       
       ${post.featured ? `
         <div class="absolute top-4 left-4">
@@ -3056,15 +3057,15 @@ function generatePostImage(post, props2, layoutConfig, sizeConfig) {
         </div>
       ` : ""}
       
-      ${generateCategory(post, props2.showCategory || false, styleVariants2[props2.style || "modern"])}
+      ${generateCategory(post, props.showCategory || false, styleVariants2[props.style || "modern"])}
     </div>
   `;
 }
-function generateExcerpt(post, props2, styleConfig) {
-  if (!props2.showExcerpt || !post.excerpt) return "";
+function generateExcerpt(post, props, styleConfig) {
+  if (!props.showExcerpt || !post.excerpt) return "";
   let excerpt = post.excerpt;
-  if (props2.excerptLength && excerpt.split(" ").length > props2.excerptLength) {
-    excerpt = excerpt.split(" ").slice(0, props2.excerptLength).join(" ") + "...";
+  if (props.excerptLength && excerpt.split(" ").length > props.excerptLength) {
+    excerpt = excerpt.split(" ").slice(0, props.excerptLength).join(" ") + "...";
   }
   return `
     <p class="${styleConfig.excerpt}">
@@ -3072,13 +3073,13 @@ function generateExcerpt(post, props2, styleConfig) {
     </p>
   `;
 }
-function generateReadMore(post, props2, styleConfig) {
-  const readMoreText = props2.readMoreText || "Read More";
+function generateReadMore(post, props, styleConfig) {
+  const readMoreText = props.readMoreText || "Read More";
   const postUrl = post.url || post.slug ? `/${post.slug}` : "#";
   return `
     <a href="${postUrl}" 
       class="${styleConfig.readMore}"
-      ${props2.onPostClick ? `onclick="${props2.onPostClick}('${post.id}')"` : ""}>
+      ${props.onPostClick ? `onclick="${props.onPostClick}('${post.id}')"` : ""}>
       ${readMoreText}
       <svg class="w-4 h-4 ml-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -3086,42 +3087,42 @@ function generateReadMore(post, props2, styleConfig) {
     </a>
   `;
 }
-function generateBlogCard2(post, props2, layoutConfig, styleConfig, sizeConfig) {
+function generateBlogCard2(post, props, layoutConfig, styleConfig, sizeConfig) {
   const postUrl = post.url || (post.slug ? `/${post.slug}` : "#");
   return `
     <article class="${layoutConfig.card} ${styleConfig.card} ${post.className || ""}"
       data-post-id="${post.id}">
       
-      ${generatePostImage(post, props2, layoutConfig, sizeConfig)}
+      ${generatePostImage(post, props, layoutConfig, sizeConfig)}
       
       <div class="${layoutConfig.content} ${sizeConfig.padding}">
-        ${generateCategory(post, props2.showCategory || false, styleConfig)}
+        ${generateCategory(post, props.showCategory || false, styleConfig)}
         
         <h3 class="${layoutConfig.title} ${sizeConfig.title} ${styleConfig.title}">
           <a href="${postUrl}" 
-            ${props2.onPostClick ? `onclick="${props2.onPostClick}('${post.id}')"` : ""}>
+            ${props.onPostClick ? `onclick="${props.onPostClick}('${post.id}')"` : ""}>
             ${post.title}
           </a>
         </h3>
         
-        ${generatePostMeta(post, props2, styleConfig)}
+        ${generatePostMeta(post, props, styleConfig)}
         
-        ${generateExcerpt(post, props2, styleConfig)}
+        ${generateExcerpt(post, props, styleConfig)}
         
-        ${generateTags(post, props2.showTags || false, styleConfig)}
+        ${generateTags(post, props.showTags || false, styleConfig)}
         
-        ${generateEngagementStats(post, props2.showEngagement || false, styleConfig)}
+        ${generateEngagementStats(post, props.showEngagement || false, styleConfig, { showViews: props.showViews, showComments: props.showComments, showLikes: props.showLikes })}
         
         <div class="${layoutConfig.footer}">
-          ${generateReadMore(post, props2, styleConfig)}
+          ${generateReadMore(post, props, styleConfig)}
         </div>
       </div>
     </article>
   `;
 }
-function generateGridLayout(props2, layoutConfig, styleConfig, sizeConfig) {
-  const posts = props2.posts || [];
-  const columns = props2.columns || { mobile: 1, tablet: 2, desktop: 3 };
+function generateGridLayout(props, layoutConfig, styleConfig, sizeConfig) {
+  const posts = props.posts || [];
+  const columns = props.columns || { mobile: 1, tablet: 2, desktop: 3 };
   const gridClasses = [
     gridColumns.mobile[columns.mobile || 1],
     gridColumns.tablet[columns.tablet || 2],
@@ -3130,13 +3131,13 @@ function generateGridLayout(props2, layoutConfig, styleConfig, sizeConfig) {
   return `
     <div class="${layoutConfig.container}">
       <div class="${layoutConfig.grid} ${gridClasses} ${sizeConfig.gap}">
-        ${posts.map((post) => generateBlogCard2(post, props2, layoutConfig, styleConfig, sizeConfig)).join("")}
+        ${posts.map((post) => generateBlogCard2(post, props, layoutConfig, styleConfig, sizeConfig)).join("")}
       </div>
     </div>
   `;
 }
-function generateListLayout(props2, layoutConfig, styleConfig, sizeConfig) {
-  const posts = props2.posts || [];
+function generateListLayout(props, layoutConfig, styleConfig, sizeConfig) {
+  const posts = props.posts || [];
   return `
     <div class="${layoutConfig.container} ${sizeConfig.spacing}">
       ${posts.map((post) => {
@@ -3146,33 +3147,33 @@ function generateListLayout(props2, layoutConfig, styleConfig, sizeConfig) {
             data-post-id="${post.id}">
             
             <div class="${layoutConfig.content}">
-              ${post.image && props2.showImages ? `
+              ${post.image && props.showImages ? `
                 <div class="${layoutConfig.imageContainer}">
                   <img src="${post.image.src}" 
                     alt="${post.image.alt}" 
                     class="${layoutConfig.image} ${sizeConfig.image}"
-                    ${props2.enableLazyLoading ? 'loading="lazy"' : ""}>
+                    ${props.enableLazyLoading ? 'loading="lazy"' : ""}>
                 </div>
               ` : ""}
               
               <div class="${layoutConfig.textContent} ${sizeConfig.padding}">
-                ${generateCategory(post, props2.showCategory || false, styleConfig)}
+                ${generateCategory(post, props.showCategory || false, styleConfig)}
                 
                 <h3 class="${layoutConfig.title} ${sizeConfig.title} ${styleConfig.title}">
                   <a href="${postUrl}" 
-                    ${props2.onPostClick ? `onclick="${props2.onPostClick}('${post.id}')"` : ""}>
+                    ${props.onPostClick ? `onclick="${props.onPostClick}('${post.id}')"` : ""}>
                     ${post.title}
                   </a>
                 </h3>
                 
-                ${generatePostMeta(post, props2, styleConfig)}
+                ${generatePostMeta(post, props, styleConfig)}
                 
-                ${generateExcerpt(post, props2, styleConfig)}
+                ${generateExcerpt(post, props, styleConfig)}
                 
-                ${generateTags(post, props2.showTags || false, styleConfig)}
+                ${generateTags(post, props.showTags || false, styleConfig)}
                 
                 <div class="${layoutConfig.footer}">
-                  ${generateReadMore(post, props2, styleConfig)}
+                  ${generateReadMore(post, props, styleConfig)}
                 </div>
               </div>
             </div>
@@ -3182,11 +3183,11 @@ function generateListLayout(props2, layoutConfig, styleConfig, sizeConfig) {
     </div>
   `;
 }
-function generateFeaturedLayout(props2, layoutConfig, styleConfig, sizeConfig) {
-  const posts = props2.posts || [];
+function generateFeaturedLayout(props, layoutConfig, styleConfig, sizeConfig) {
+  const posts = props.posts || [];
   const featuredPost = posts.find((post) => post.featured) || posts[0];
   const regularPosts = posts.filter((post) => post.id !== featuredPost?.id);
-  if (!featuredPost) return generateGridLayout(props2, layoutVariants2.grid, styleConfig, sizeConfig);
+  if (!featuredPost) return generateGridLayout(props, layoutVariants2.grid, styleConfig, sizeConfig);
   return `
     <div class="${layoutConfig.container}">
       <!-- Featured Post -->
@@ -3194,30 +3195,30 @@ function generateFeaturedLayout(props2, layoutConfig, styleConfig, sizeConfig) {
         data-post-id="${featuredPost.id}">
         
         <div class="${layoutConfig.featuredContent}">
-          ${featuredPost.image && props2.showImages ? `
+          ${featuredPost.image && props.showImages ? `
             <div class="${layoutConfig.featuredImageContainer}">
               <img src="${featuredPost.image.src}" 
                 alt="${featuredPost.image.alt}" 
                 class="${layoutConfig.featuredImage}"
-                ${props2.enableLazyLoading ? 'loading="lazy"' : ""}>
+                ${props.enableLazyLoading ? 'loading="lazy"' : ""}>
             </div>
           ` : ""}
           
           <div class="${layoutConfig.featuredTextContent}">
-            ${generateCategory(featuredPost, props2.showCategory || false, styleConfig)}
+            ${generateCategory(featuredPost, props.showCategory || false, styleConfig)}
             
             <h2 class="${layoutConfig.featuredTitle} ${styleConfig.title}">
               <a href="${featuredPost.url || `/${featuredPost.slug}` || "#"}" 
-                ${props2.onPostClick ? `onclick="${props2.onPostClick}('${featuredPost.id}')"` : ""}>
+                ${props.onPostClick ? `onclick="${props.onPostClick}('${featuredPost.id}')"` : ""}>
                 ${featuredPost.title}
               </a>
             </h2>
             
-            ${generatePostMeta(featuredPost, props2, styleConfig)}
+            ${generatePostMeta(featuredPost, props, styleConfig)}
             
-            ${generateExcerpt(featuredPost, props2, styleConfig)}
+            ${generateExcerpt(featuredPost, props, styleConfig)}
             
-            ${generateReadMore(featuredPost, props2, styleConfig)}
+            ${generateReadMore(featuredPost, props, styleConfig)}
           </div>
         </div>
       </article>
@@ -3225,24 +3226,24 @@ function generateFeaturedLayout(props2, layoutConfig, styleConfig, sizeConfig) {
       <!-- Regular Posts -->
       ${regularPosts.length > 0 ? `
         <div class="${layoutConfig.regularGrid} ${sizeConfig.gap}">
-          ${regularPosts.map((post) => generateBlogCard2(post, props2, { ...layoutConfig, card: layoutConfig.regularCard }, styleConfig, sizeConfig)).join("")}
+          ${regularPosts.map((post) => generateBlogCard2(post, props, { ...layoutConfig, card: layoutConfig.regularCard }, styleConfig, sizeConfig)).join("")}
         </div>
       ` : ""}
     </div>
   `;
 }
-function generateFiltersAndSearch(props2) {
-  if (!props2.enableFiltering && !props2.enableSearch) return "";
+function generateFiltersAndSearch(props) {
+  if (!props.enableFiltering && !props.enableSearch) return "";
   return `
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8"
       data-blog-filters>
       
       <div class="flex flex-wrap items-center gap-4">
-        ${props2.enableSearch ? `
+        ${props.enableSearch ? `
           <div class="relative">
             <input type="text" 
               class="pl-10 pr-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:border-blue-500 w-64"
-              placeholder="${props2.searchPlaceholder || "Search posts..."}"
+              placeholder="${props.searchPlaceholder || "Search posts..."}"
               data-post-search>
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" 
               fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3252,8 +3253,8 @@ function generateFiltersAndSearch(props2) {
           </div>
         ` : ""}
         
-        ${props2.enableFiltering && props2.filters ? `
-          ${props2.filters.map((filter) => `
+        ${props.enableFiltering && props.filters ? `
+          ${props.filters.map((filter) => `
             <select class="px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:border-blue-500"
               data-filter="${filter.key}">
               <option value="">${filter.label}</option>
@@ -3267,13 +3268,13 @@ function generateFiltersAndSearch(props2) {
         ` : ""}
       </div>
       
-      ${props2.enableSorting && props2.sortOptions ? `
+      ${props.enableSorting && props.sortOptions ? `
         <div class="flex items-center gap-3">
           <label class="text-sm text-gray-600 dark:text-gray-400">Sort by:</label>
           <select class="px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:border-blue-500"
             data-sort>
-            ${props2.sortOptions.map((option) => `
-              <option value="${option.key}" ${option.key === props2.defaultSort ? "selected" : ""}>
+            ${props.sortOptions.map((option) => `
+              <option value="${option.key}" ${option.key === props.defaultSort ? "selected" : ""}>
                 ${option.label}
               </option>
             `).join("")}
@@ -3283,14 +3284,14 @@ function generateFiltersAndSearch(props2) {
     </div>
   `;
 }
-function generatePagination2(props2) {
-  if (!props2.enablePagination && !props2.showLoadMore) return "";
+function generatePagination2(props) {
+  if (!props.enablePagination && !props.showLoadMore) return "";
   return `
     <div class="flex justify-center mt-12" data-blog-pagination>
-      ${props2.showLoadMore ? `
+      ${props.showLoadMore ? `
         <button class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors"
           data-load-more>
-          ${props2.loadMoreText || "Load More Posts"}
+          ${props.loadMoreText || "Load More Posts"}
         </button>
       ` : `
         <nav class="flex items-center space-x-2">
@@ -3312,7 +3313,7 @@ function generatePagination2(props2) {
     </div>
   `;
 }
-function generateScript(props2) {
+function generateScript(props) {
   return `
     <script>
       (function() {
@@ -3320,7 +3321,7 @@ function generateScript(props2) {
         if (!container) return;
         
         // Post search
-        ${props2.enableSearch ? `
+        ${props.enableSearch ? `
           const searchInput = container.querySelector('[data-post-search]');
           searchInput?.addEventListener('input', (e) => {
             const query = e.target.value.toLowerCase();
@@ -3337,25 +3338,25 @@ function generateScript(props2) {
               }
             });
             
-            ${props2.onSearchChange ? `
-              if (window.${props2.onSearchChange}) {
-                window.${props2.onSearchChange}(query);
+            ${props.onSearchChange ? `
+              if (window.${props.onSearchChange}) {
+                window.${props.onSearchChange}(query);
               }
             ` : ""}
           });
         ` : ""}
         
         // Post filtering
-        ${props2.enableFiltering ? `
+        ${props.enableFiltering ? `
           const filterSelects = container.querySelectorAll('[data-filter]');
           filterSelects.forEach(select => {
             select.addEventListener('change', (e) => {
               const filterKey = select.dataset.filter;
               const filterValue = e.target.value;
               
-              ${props2.onFilterChange ? `
-                if (window.${props2.onFilterChange}) {
-                  window.${props2.onFilterChange}(filterKey, filterValue);
+              ${props.onFilterChange ? `
+                if (window.${props.onFilterChange}) {
+                  window.${props.onFilterChange}(filterKey, filterValue);
                 }
               ` : ""}
             });
@@ -3363,26 +3364,26 @@ function generateScript(props2) {
         ` : ""}
         
         // Post sorting
-        ${props2.enableSorting ? `
+        ${props.enableSorting ? `
           const sortSelect = container.querySelector('[data-sort]');
           sortSelect?.addEventListener('change', (e) => {
             const sortKey = e.target.value;
             
-            ${props2.onSortChange ? `
-              if (window.${props2.onSortChange}) {
-                window.${props2.onSortChange}(sortKey);
+            ${props.onSortChange ? `
+              if (window.${props.onSortChange}) {
+                window.${props.onSortChange}(sortKey);
               }
             ` : ""}
           });
         ` : ""}
         
         // Load more functionality
-        ${props2.showLoadMore ? `
+        ${props.showLoadMore ? `
           const loadMoreBtn = container.querySelector('[data-load-more]');
           loadMoreBtn?.addEventListener('click', () => {
-            ${props2.onLoadMore ? `
-              if (window.${props2.onLoadMore}) {
-                window.${props2.onLoadMore}();
+            ${props.onLoadMore ? `
+              if (window.${props.onLoadMore}) {
+                window.${props.onLoadMore}();
               }
             ` : ""}
           });
@@ -3393,12 +3394,12 @@ function generateScript(props2) {
           const postId = post.dataset.postId;
           
           // Post view tracking
-          ${props2.onPostView ? `
-            if (window.${props2.onPostView}) {
+          ${props.onPostView ? `
+            if (window.${props.onPostView}) {
               const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                   if (entry.isIntersecting) {
-                    window.${props2.onPostView}(postId);
+                    window.${props.onPostView}(postId);
                     observer.unobserve(entry.target);
                   }
                 });
@@ -3411,9 +3412,9 @@ function generateScript(props2) {
           const likeBtn = post.querySelector('[data-like-post]');
           likeBtn?.addEventListener('click', (e) => {
             e.preventDefault();
-            ${props2.onPostLike ? `
-              if (window.${props2.onPostLike}) {
-                window.${props2.onPostLike}(postId);
+            ${props.onPostLike ? `
+              if (window.${props.onPostLike}) {
+                window.${props.onPostLike}(postId);
               }
             ` : ""}
           });
@@ -3423,9 +3424,9 @@ function generateScript(props2) {
         container.querySelectorAll('[data-author]').forEach(author => {
           author.addEventListener('click', (e) => {
             const authorName = author.dataset.author;
-            ${props2.onAuthorClick ? `
-              if (window.${props2.onAuthorClick}) {
-                window.${props2.onAuthorClick}(authorName);
+            ${props.onAuthorClick ? `
+              if (window.${props.onAuthorClick}) {
+                window.${props.onAuthorClick}(authorName);
               }
             ` : ""}
           });
@@ -3435,9 +3436,9 @@ function generateScript(props2) {
         container.querySelectorAll('[data-category]').forEach(category => {
           category.addEventListener('click', (e) => {
             const categoryName = category.dataset.category;
-            ${props2.onCategoryClick ? `
-              if (window.${props2.onCategoryClick}) {
-                window.${props2.onCategoryClick}(categoryName);
+            ${props.onCategoryClick ? `
+              if (window.${props.onCategoryClick}) {
+                window.${props.onCategoryClick}(categoryName);
               }
             ` : ""}
           });
@@ -3447,9 +3448,9 @@ function generateScript(props2) {
         container.querySelectorAll('[data-tag]').forEach(tag => {
           tag.addEventListener('click', (e) => {
             const tagName = tag.dataset.tag;
-            ${props2.onTagClick ? `
-              if (window.${props2.onTagClick}) {
-                window.${props2.onTagClick}(tagName);
+            ${props.onTagClick ? `
+              if (window.${props.onTagClick}) {
+                window.${props.onTagClick}(tagName);
               }
             ` : ""}
           });
@@ -3458,96 +3459,96 @@ function generateScript(props2) {
     </script>
   `;
 }
-function blogPostCardsTemplate(props2) {
-  const layout = props2.layout || "grid";
-  const style = props2.style || "modern";
-  const size = props2.size || "md";
-  const padding = props2.padding || "lg";
-  const maxWidth = props2.maxWidth || "xl";
+function blogPostCardsTemplate(props) {
+  const layout = props.layout || "grid";
+  const style = props.style || "modern";
+  const size = props.size || "md";
+  const padding = props.padding || "lg";
+  const maxWidth = props.maxWidth || "xl";
   const layoutConfig = layoutVariants2[layout];
   const styleConfig = styleVariants2[style];
   const sizeConfig = sizeVariants[size];
   const paddingClass = paddingPresets[padding];
   const maxWidthClass = maxWidthClasses[maxWidth];
-  const backgroundStyles = props2.background ? {
-    "color": `background-color: ${props2.background.value}`,
-    "gradient": `background: ${props2.background.value}`,
-    "pattern": `background-image: url('${props2.background.value}')`,
-    "image": `background-image: url('${props2.background.value}'); background-size: cover; background-position: center;`
-  }[props2.background.type] : "";
+  const backgroundStyles = props.background ? {
+    "color": `background-color: ${props.background.value}`,
+    "gradient": `background: ${props.background.value}`,
+    "pattern": `background-image: url('${props.background.value}')`,
+    "image": `background-image: url('${props.background.value}'); background-size: cover; background-position: center;`
+  }[props.background.type] : "";
   let layoutContent = "";
   switch (layout) {
     case "list":
-      layoutContent = generateListLayout(props2, layoutConfig, styleConfig, sizeConfig);
+      layoutContent = generateListLayout(props, layoutConfig, styleConfig, sizeConfig);
       break;
     case "featured":
-      layoutContent = generateFeaturedLayout(props2, layoutConfig, styleConfig, sizeConfig);
+      layoutContent = generateFeaturedLayout(props, layoutConfig, styleConfig, sizeConfig);
       break;
     case "grid":
     default:
-      layoutContent = generateGridLayout(props2, layoutConfig, styleConfig, sizeConfig);
+      layoutContent = generateGridLayout(props, layoutConfig, styleConfig, sizeConfig);
       break;
   }
   return `
-    <section id="${props2.sectionId || "blog-posts"}" 
-      class="${paddingClass} ${props2.containerClassName || ""}"
+    <section id="${props.sectionId || "blog-posts"}" 
+      class="${paddingClass} ${props.containerClassName || ""}"
       style="${backgroundStyles}"
       data-blog-posts>
       
       <div class="${maxWidthClass} mx-auto">
-        ${props2.loading ? `
+        ${props.loading ? `
           <div class="flex items-center justify-center py-12">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
           </div>
-        ` : props2.error ? `
+        ` : props.error ? `
           <div class="text-center py-12">
             <div class="text-red-600 dark:text-red-400 mb-4">
               <svg class="w-12 h-12 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
-              ${props2.error}
+              ${props.error}
             </div>
           </div>
-        ` : !props2.posts?.length ? `
+        ` : !props.posts?.length ? `
           <div class="text-center py-12 text-gray-500 dark:text-gray-400">
-            ${props2.emptyMessage || "No blog posts available"}
+            ${props.emptyMessage || "No blog posts available"}
           </div>
         ` : `
-          ${props2.title || props2.subtitle || props2.description ? `
+          ${props.title || props.subtitle || props.description ? `
             <div class="text-center mb-12">
-              ${props2.subtitle ? `
+              ${props.subtitle ? `
                 <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-2">
-                  ${props2.subtitle}
+                  ${props.subtitle}
                 </p>
               ` : ""}
-              ${props2.title ? `
+              ${props.title ? `
                 <h2 class="${sizeConfig.title} font-bold mb-4 text-gray-900 dark:text-white">
-                  ${props2.title}
+                  ${props.title}
                 </h2>
               ` : ""}
-              ${props2.description ? `
+              ${props.description ? `
                 <p class="${sizeConfig.container} text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-                  ${props2.description}
+                  ${props.description}
                 </p>
               ` : ""}
             </div>
           ` : ""}
           
-          ${generateFiltersAndSearch(props2)}
+          ${generateFiltersAndSearch(props)}
           
-          <div class="relative ${props2.enableAnimations ? "transition-all duration-300" : ""}">
+          <div class="relative ${props.enableAnimations ? "transition-all duration-300" : ""}">
             ${layoutContent}
           </div>
           
-          ${generatePagination2(props2)}
+          ${generatePagination2(props)}
         `}
       </div>
     </section>
     
-    ${generateScript(props2)}
+    ${generateScript(props)}
     
     <style>
-      ${props2.enableAnimations ? `
+      ${props.enableAnimations ? `
         @keyframes blog-card-hover {
           0% { transform: translateY(0); }
           100% { transform: translateY(-5px); }
@@ -3557,7 +3558,7 @@ function blogPostCardsTemplate(props2) {
           animation: blog-card-hover 0.3s ease-in-out forwards;
         }
         
-        ${props2.staggerAnimations ? `
+        ${props.staggerAnimations ? `
           [data-post-id] {
             animation-delay: calc(var(--post-index, 0) * 0.1s);
           }
@@ -4555,11 +4556,11 @@ function generateBadge(badge) {
     </span>
   `;
 }
-function generateCard(card, props2, index) {
-  const style = props2.style || "modern";
-  const hoverEffect = props2.hoverEffect || "tilt";
-  const cardSize = props2.cardSize || "md";
-  const variant = props2.variant || "standard";
+function generateCard(card, props, index) {
+  const style = props.style || "modern";
+  const hoverEffect = props.hoverEffect || "tilt";
+  const cardSize = props.cardSize || "md";
+  const variant = props.variant || "standard";
   const styleConfig = styleVariants3[style];
   const hoverClass = hoverEffects[hoverEffect];
   const sizeClass = cardSizes[cardSize];
@@ -4578,15 +4579,15 @@ function generateCard(card, props2, index) {
   return `
     <${wrapperTag} ${wrapperAttrs}
       class="${layoutConfig.card} ${styleConfig.card} ${sizeClass} ${hoverClass} 
-        ${props2.shadows ? shadowClasses[props2.shadowIntensity || "medium"] : ""} 
+        ${props.shadows ? shadowClasses[props.shadowIntensity || "medium"] : ""} 
         ${card.featured ? "ring-2 ring-blue-500" : ""} 
         ${card.className || ""}"
       style="animation-delay: ${delay}s; ${positionStyles} ${generateBackground(card, style)}"
       data-floating-card="${card.id}"
       data-index="${index}"
       data-tilt="${hoverEffect === "tilt" ? "true" : "false"}"
-      ${props2.onCardClick ? `onclick="${props2.onCardClick}('${card.id}')"` : ""}
-      ${props2.onCardHover ? `onmouseenter="${props2.onCardHover}('${card.id}')"` : ""}>
+      ${props.onCardClick ? `onclick="${props.onCardClick}('${card.id}')"` : ""}
+      ${props.onCardHover ? `onmouseenter="${props.onCardHover}('${card.id}')"` : ""}>
       
       ${isFlipCard ? `
         <!-- Flip Card Structure -->
@@ -4684,18 +4685,18 @@ function generateCard(card, props2, index) {
         </div>
       `}
       
-      ${props2.glow ? `
+      ${props.glow ? `
         <div class="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity
-          blur-xl bg-gradient-to-r ${props2.glowColor || "from-blue-400 to-purple-400"}"></div>
+          blur-xl bg-gradient-to-r ${props.glowColor || "from-blue-400 to-purple-400"}"></div>
       ` : ""}
     </${wrapperTag}>
   `;
 }
-function generateParticles(props2) {
-  if (!props2.particles?.enabled) return "";
-  const particleCount = props2.particles.density === "high" ? 50 : props2.particles.density === "medium" ? 30 : 15;
-  const particleType = props2.particles.type || "stars";
-  const particleColor = props2.particles.color || "rgba(255, 255, 255, 0.5)";
+function generateParticles(props) {
+  if (!props.particles?.enabled) return "";
+  const particleCount = props.particles.density === "high" ? 50 : props.particles.density === "medium" ? 30 : 15;
+  const particleType = props.particles.type || "stars";
+  const particleColor = props.particles.color || "rgba(255, 255, 255, 0.5)";
   return `
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
       ${Array.from({ length: particleCount }, (_, i) => `
@@ -4715,15 +4716,15 @@ function generateParticles(props2) {
     </div>
   `;
 }
-function generateScript2(props2) {
-  if (!props2.mouseTracking && props2.hoverEffect !== "tilt") return "";
+function generateScript2(props) {
+  if (!props.mouseTracking && props.hoverEffect !== "tilt") return "";
   return `
     <script>
       (function() {
         const container = document.querySelector('[data-floating-cards]');
         const cards = container.querySelectorAll('[data-floating-card]');
         
-        ${props2.hoverEffect === "tilt" ? `
+        ${props.hoverEffect === "tilt" ? `
           // 3D Tilt Effect
           cards.forEach(card => {
             if (card.dataset.tilt !== 'true') return;
@@ -4748,7 +4749,7 @@ function generateScript2(props2) {
           });
         ` : ""}
         
-        ${props2.mouseTracking ? `
+        ${props.mouseTracking ? `
           // Mouse tracking for parallax
           container.addEventListener('mousemove', (e) => {
             const rect = container.getBoundingClientRect();
@@ -4765,10 +4766,10 @@ function generateScript2(props2) {
           });
         ` : ""}
         
-        ${props2.autoRotate ? `
+        ${props.autoRotate ? `
           // Auto-rotate animation
           let rotation = 0;
-          const speed = ${props2.rotationSpeed === "fast" ? 2 : props2.rotationSpeed === "slow" ? 0.5 : 1};
+          const speed = ${props.rotationSpeed === "fast" ? 2 : props.rotationSpeed === "slow" ? 0.5 : 1};
           
           function rotate() {
             rotation += speed;
@@ -4786,7 +4787,7 @@ function generateScript2(props2) {
           rotate();
         ` : ""}
         
-        ${props2.blurOthers ? `
+        ${props.blurOthers ? `
           // Blur non-hovered cards
           cards.forEach(card => {
             card.addEventListener('mouseenter', () => {
@@ -4810,14 +4811,14 @@ function generateScript2(props2) {
     </script>
   `;
 }
-function floatingCardsTemplate(props2) {
-  const variant = props2.variant || "standard";
-  const style = props2.style || "modern";
-  const animation = props2.animation || "float";
-  const padding = props2.padding || "lg";
-  const maxWidth = props2.maxWidth || "xl";
-  const gap = props2.gap || "normal";
-  const columns = props2.columns || 3;
+function floatingCardsTemplate(props) {
+  const variant = props.variant || "standard";
+  const style = props.style || "modern";
+  const animation = props.animation || "float";
+  const padding = props.padding || "lg";
+  const maxWidth = props.maxWidth || "xl";
+  const gap = props.gap || "normal";
+  const columns = props.columns || 3;
   const layoutConfig = layoutVariants3[variant];
   const styleConfig = styleVariants3[style];
   const animationClass = animationClasses[animation];
@@ -4843,60 +4844,60 @@ function floatingCardsTemplate(props2) {
     5: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5",
     6: "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
   };
-  const backgroundStyles = props2.background ? {
-    "color": `background-color: ${props2.background.value}`,
-    "gradient": `background: ${props2.background.value}`,
-    "pattern": `background-image: url('${props2.background.value}')`,
-    "animated": `background: ${props2.background.value}; animation: gradient-shift 10s ease infinite;`
-  }[props2.background.type] : "";
-  let displayCards = props2.cards;
-  if (props2.filters?.enabled && props2.filters.activeCategory) {
-    displayCards = props2.cards.filter(
-      (card) => card.tags?.includes(props2.filters.activeCategory)
+  const backgroundStyles = props.background ? {
+    "color": `background-color: ${props.background.value}`,
+    "gradient": `background: ${props.background.value}`,
+    "pattern": `background-image: url('${props.background.value}')`,
+    "animated": `background: ${props.background.value}; animation: gradient-shift 10s ease infinite;`
+  }[props.background.type] : "";
+  let displayCards = props.cards;
+  if (props.filters?.enabled && props.filters.activeCategory) {
+    displayCards = props.cards.filter(
+      (card) => card.tags?.includes(props.filters.activeCategory)
     );
   }
   return `
-    <section id="${props2.sectionId || "floating-cards"}" 
-      class="${paddingClasses[padding]} ${styleConfig.container} ${props2.containerClassName || ""} 
-        ${props2.perspective ? "perspective-1000" : ""}"
+    <section id="${props.sectionId || "floating-cards"}" 
+      class="${paddingClasses[padding]} ${styleConfig.container} ${props.containerClassName || ""} 
+        ${props.perspective ? "perspective-1000" : ""}"
       style="${backgroundStyles}"
       data-floating-cards>
       
-      ${generateParticles(props2)}
+      ${generateParticles(props)}
       
       <div class="${maxWidthClasses4[maxWidth]} mx-auto relative">
-        ${props2.title || props2.subtitle || props2.description ? `
+        ${props.title || props.subtitle || props.description ? `
           <div class="text-center mb-12 lg:mb-16">
-            ${props2.subtitle ? `
+            ${props.subtitle ? `
               <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-2">
-                ${props2.subtitle}
+                ${props.subtitle}
               </p>
             ` : ""}
-            ${props2.title ? `
+            ${props.title ? `
               <h2 class="text-3xl lg:text-4xl font-bold mb-4 ${styleConfig.heading}">
-                ${props2.title}
+                ${props.title}
               </h2>
             ` : ""}
-            ${props2.description ? `
+            ${props.description ? `
               <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                ${props2.description}
+                ${props.description}
               </p>
             ` : ""}
           </div>
         ` : ""}
         
-        ${props2.filters?.enabled ? `
+        ${props.filters?.enabled ? `
           <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
             <button 
               class="px-4 py-2 text-sm font-medium rounded-full transition-colors
-                ${!props2.filters.activeCategory ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
+                ${!props.filters.activeCategory ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
               data-filter="all">
               All
             </button>
-            ${props2.filters.categories.map((cat) => `
+            ${props.filters.categories.map((cat) => `
               <button 
                 class="px-4 py-2 text-sm font-medium rounded-full transition-colors
-                  ${props2.filters?.activeCategory === cat ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
+                  ${props.filters?.activeCategory === cat ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
                 data-filter="${cat}">
                 ${cat}
               </button>
@@ -4905,13 +4906,13 @@ function floatingCardsTemplate(props2) {
         ` : ""}
         
         <div class="${layoutConfig.container} ${variant === "grid" ? `grid ${gridColumns2[columns]} ${gapClass}` : ""} 
-          ${animationClass} ${props2.gridClassName || ""}">
-          ${displayCards.map((card, index) => generateCard(card, props2, index)).join("")}
+          ${animationClass} ${props.gridClassName || ""}">
+          ${displayCards.map((card, index) => generateCard(card, props, index)).join("")}
         </div>
       </div>
     </section>
     
-    ${generateScript2(props2)}
+    ${generateScript2(props)}
     
     <style>
       @keyframes float {
@@ -5742,12 +5743,12 @@ function generateVoting(item, enabled) {
     </div>
   `;
 }
-function generateFAQItem(item, props2, index) {
-  const layout = props2.layout || "single";
-  const style = props2.style || "modern";
-  const animation = props2.animation || "slide";
-  const iconPosition = props2.iconPosition || "right";
-  const expandIcon = props2.expandIcon || "chevron";
+function generateFAQItem(item, props, index) {
+  const layout = props.layout || "single";
+  const style = props.style || "modern";
+  const animation = props.animation || "slide";
+  const iconPosition = props.iconPosition || "right";
+  const expandIcon = props.expandIcon || "chevron";
   const layoutConfig = layoutVariants4[layout];
   const styleConfig = styleVariants4[style];
   const animationClass = animationConfigs[animation];
@@ -5757,7 +5758,7 @@ function generateFAQItem(item, props2, index) {
       data-category="${item.category || ""}"
       ${item.featured ? 'data-featured="true"' : ""}>
       
-      ${item.category && props2.showCategories ? `
+      ${item.category && props.showCategories ? `
         <div class="${styleConfig.category} ${layoutConfig.category}">
           ${item.category}
         </div>
@@ -5769,7 +5770,7 @@ function generateFAQItem(item, props2, index) {
         aria-controls="answer-${item.id}">
         
         <div class="flex items-start gap-3 flex-1">
-          ${props2.showNumbers ? `
+          ${props.showNumbers ? `
             <span class="font-bold text-gray-400">
               ${String(index + 1).padStart(2, "0")}.
             </span>
@@ -5781,7 +5782,7 @@ function generateFAQItem(item, props2, index) {
             </span>
           ` : ""}
           
-          <span class="${props2.questionClassName || ""}">
+          <span class="${props.questionClassName || ""}">
             ${item.question}
             ${generateBadge2(item.badge)}
           </span>
@@ -5799,18 +5800,18 @@ function generateFAQItem(item, props2, index) {
         data-faq-answer="${item.id}"
         ${item.defaultOpen ? "" : 'style="height: 0; opacity: 0;"'}>
         
-        <div class="${layoutConfig.answer} ${styleConfig.answer} ${props2.answerClassName || ""}">
+        <div class="${layoutConfig.answer} ${styleConfig.answer} ${props.answerClassName || ""}">
           <div class="prose prose-sm max-w-none">
             ${item.answer}
           </div>
           
-          ${props2.showRelatedLinks ? generateRelatedLinks(item.links) : ""}
+          ${props.showRelatedLinks ? generateRelatedLinks(item.links) : ""}
           
-          ${generateVoting(item, props2.votingEnabled || false)}
+          ${generateVoting(item, props.votingEnabled || false)}
           
-          ${props2.copyEnabled || props2.shareEnabled ? `
+          ${props.copyEnabled || props.shareEnabled ? `
             <div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-              ${props2.copyEnabled ? `
+              ${props.copyEnabled ? `
                 <button class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 
                   flex items-center gap-1 transition-colors"
                   data-copy-answer="${item.id}">
@@ -5821,7 +5822,7 @@ function generateFAQItem(item, props2, index) {
                 </button>
               ` : ""}
               
-              ${props2.shareEnabled ? `
+              ${props.shareEnabled ? `
                 <button class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 
                   flex items-center gap-1 transition-colors"
                   data-share-faq="${item.id}">
@@ -5838,50 +5839,50 @@ function generateFAQItem(item, props2, index) {
     </div>
   `;
 }
-function generateCategories(categories, props2) {
+function generateCategories(categories, props) {
   if (!categories || categories.length === 0) return "";
-  const style = styleVariants4[props2.style || "modern"];
-  if (props2.layout === "tabbed") {
+  const style = styleVariants4[props.style || "modern"];
+  if (props.layout === "tabbed") {
     return `
       <div class="flex flex-wrap gap-2 mb-6 pb-4 border-b ${style.divider}">
         <button class="px-4 py-2 rounded-lg font-medium transition-colors
-          ${!props2.activeCategory ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
+          ${!props.activeCategory ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
           data-category-filter="all">
-          All ${props2.showItemCount ? `(${props2.items.length})` : ""}
+          All ${props.showItemCount ? `(${props.items.length})` : ""}
         </button>
         ${categories.map((cat) => `
           <button class="px-4 py-2 rounded-lg font-medium transition-colors
-            ${props2.activeCategory === cat.id ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
+            ${props.activeCategory === cat.id ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"}"
             data-category-filter="${cat.id}">
             ${cat.icon ? cat.icon : ""}
             ${cat.name}
-            ${props2.showItemCount && cat.count ? `(${cat.count})` : ""}
+            ${props.showItemCount && cat.count ? `(${cat.count})` : ""}
           </button>
         `).join("")}
       </div>
     `;
   }
-  if (props2.layout === "sidebar") {
+  if (props.layout === "sidebar") {
     return `
       <div class="lg:col-span-1">
-        <div class="${props2.stickyHeader ? "sticky top-20" : ""}">
+        <div class="${props.stickyHeader ? "sticky top-20" : ""}">
           <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Categories</h3>
           <nav class="space-y-2">
             <a href="#" class="block px-3 py-2 rounded-lg transition-colors
-              ${!props2.activeCategory ? "bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400" : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"}"
+              ${!props.activeCategory ? "bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400" : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"}"
               data-category-filter="all">
-              All FAQs ${props2.showItemCount ? `(${props2.items.length})` : ""}
+              All FAQs ${props.showItemCount ? `(${props.items.length})` : ""}
             </a>
             ${categories.map((cat) => `
               <a href="#" class="block px-3 py-2 rounded-lg transition-colors
-                ${props2.activeCategory === cat.id ? "bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400" : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"}"
+                ${props.activeCategory === cat.id ? "bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400" : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"}"
                 data-category-filter="${cat.id}">
                 <div class="flex items-center justify-between">
                   <span class="flex items-center gap-2">
                     ${cat.icon ? cat.icon : ""}
                     ${cat.name}
                   </span>
-                  ${props2.showItemCount && cat.count ? `
+                  ${props.showItemCount && cat.count ? `
                     <span class="text-sm text-gray-500 dark:text-gray-400">${cat.count}</span>
                   ` : ""}
                 </div>
@@ -5897,13 +5898,13 @@ function generateCategories(categories, props2) {
   }
   return "";
 }
-function generateSearch(props2) {
-  if (!props2.searchEnabled) return "";
-  const style = styleVariants4[props2.style || "modern"];
+function generateSearch(props) {
+  if (!props.searchEnabled) return "";
+  const style = styleVariants4[props.style || "modern"];
   return `
     <div class="mb-8">
       <div class="relative max-w-xl mx-auto">
-        ${props2.showSearchIcon !== false ? `
+        ${props.showSearchIcon !== false ? `
           <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" 
             fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
@@ -5911,16 +5912,16 @@ function generateSearch(props2) {
           </svg>
         ` : ""}
         <input type="text" 
-          class="w-full ${props2.showSearchIcon !== false ? "pl-10" : ""} pr-4 ${style.search}"
-          placeholder="${props2.searchPlaceholder || "Search FAQs..."}"
+          class="w-full ${props.showSearchIcon !== false ? "pl-10" : ""} pr-4 ${style.search}"
+          placeholder="${props.searchPlaceholder || "Search FAQs..."}"
           data-faq-search>
       </div>
     </div>
   `;
 }
-function generateScript3(props2) {
-  const expandBehavior = props2.expandBehavior || "single";
-  const animation = props2.animation || "slide";
+function generateScript3(props) {
+  const expandBehavior = props.expandBehavior || "single";
+  const animation = props.animation || "slide";
   return `
     <script>
       (function() {
@@ -5959,9 +5960,9 @@ function generateScript3(props2) {
             if (iconCollapsed) iconCollapsed.classList.remove('hidden');
             if (iconExpanded) iconExpanded.classList.add('hidden');
             
-            ${props2.onItemCollapse ? `
-              if (window.${props2.onItemCollapse}) {
-                window.${props2.onItemCollapse}(itemId);
+            ${props.onItemCollapse ? `
+              if (window.${props.onItemCollapse}) {
+                window.${props.onItemCollapse}(itemId);
               }
             ` : ""}
           } else {
@@ -5996,16 +5997,16 @@ function generateScript3(props2) {
             if (iconCollapsed) iconCollapsed.classList.add('hidden');
             if (iconExpanded) iconExpanded.classList.remove('hidden');
             
-            ${props2.smoothScroll ? `
+            ${props.smoothScroll ? `
               // Smooth scroll to item
               setTimeout(() => {
                 item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
               }, 100);
             ` : ""}
             
-            ${props2.onItemExpand ? `
-              if (window.${props2.onItemExpand}) {
-                window.${props2.onItemExpand}(itemId);
+            ${props.onItemExpand ? `
+              if (window.${props.onItemExpand}) {
+                window.${props.onItemExpand}(itemId);
               }
             ` : ""}
           }
@@ -6017,7 +6018,7 @@ function generateScript3(props2) {
         });
         
         // Search functionality
-        ${props2.searchEnabled ? `
+        ${props.searchEnabled ? `
           if (searchInput) {
             searchInput.addEventListener('input', (e) => {
               const query = e.target.value.toLowerCase();
@@ -6039,9 +6040,9 @@ function generateScript3(props2) {
                 }
               });
               
-              ${props2.onSearch ? `
-                if (window.${props2.onSearch}) {
-                  window.${props2.onSearch}(query);
+              ${props.onSearch ? `
+                if (window.${props.onSearch}) {
+                  window.${props.onSearch}(query);
                 }
               ` : ""}
             });
@@ -6049,7 +6050,7 @@ function generateScript3(props2) {
         ` : ""}
         
         // Category filtering
-        ${props2.showCategories ? `
+        ${props.showCategories ? `
           categoryFilters.forEach(filter => {
             filter.addEventListener('click', (e) => {
               e.preventDefault();
@@ -6076,7 +6077,7 @@ function generateScript3(props2) {
         ` : ""}
         
         // Voting
-        ${props2.votingEnabled ? `
+        ${props.votingEnabled ? `
           container.querySelectorAll('[data-vote]').forEach(button => {
             button.addEventListener('click', () => {
               const vote = button.dataset.vote;
@@ -6086,9 +6087,9 @@ function generateScript3(props2) {
               button.classList.add(vote === 'up' ? 'text-green-600' : 'text-red-600');
               button.disabled = true;
               
-              ${props2.onVote ? `
-                if (window.${props2.onVote}) {
-                  window.${props2.onVote}(itemId, vote);
+              ${props.onVote ? `
+                if (window.${props.onVote}) {
+                  window.${props.onVote}(itemId, vote);
                 }
               ` : ""}
             });
@@ -6096,7 +6097,7 @@ function generateScript3(props2) {
         ` : ""}
         
         // Copy answer
-        ${props2.copyEnabled ? `
+        ${props.copyEnabled ? `
           container.querySelectorAll('[data-copy-answer]').forEach(button => {
             button.addEventListener('click', async () => {
               const itemId = button.dataset.copyAnswer;
@@ -6116,7 +6117,7 @@ function generateScript3(props2) {
         ` : ""}
         
         // Share
-        ${props2.shareEnabled ? `
+        ${props.shareEnabled ? `
           container.querySelectorAll('[data-share-faq]').forEach(button => {
             button.addEventListener('click', async () => {
               const itemId = button.dataset.shareFaq;
@@ -6142,9 +6143,9 @@ function generateScript3(props2) {
                 setTimeout(() => button.innerHTML = originalText, 2000);
               }
               
-              ${props2.onShare ? `
-                if (window.${props2.onShare}) {
-                  window.${props2.onShare}(itemId);
+              ${props.onShare ? `
+                if (window.${props.onShare}) {
+                  window.${props.onShare}(itemId);
                 }
               ` : ""}
             });
@@ -6167,93 +6168,93 @@ function generateScript3(props2) {
     </script>
   `;
 }
-function interactiveFAQTemplate(props2) {
-  const layout = props2.layout || "single";
-  const style = props2.style || "modern";
-  const padding = props2.padding || "lg";
-  const maxWidth = props2.maxWidth || "xl";
-  const gap = props2.gap || "normal";
+function interactiveFAQTemplate(props) {
+  const layout = props.layout || "single";
+  const style = props.style || "modern";
+  const padding = props.padding || "lg";
+  const maxWidth = props.maxWidth || "xl";
+  const gap = props.gap || "normal";
   const layoutConfig = layoutVariants4[layout];
   const styleConfig = styleVariants4[style];
   const paddingClass = paddingPresets2[padding];
   const maxWidthClass = maxWidthClasses2[maxWidth];
   const gapClass = gapClasses2[gap];
-  const backgroundStyles = props2.background ? {
-    "color": `background-color: ${props2.background.value}`,
-    "gradient": `background: ${props2.background.value}`,
-    "pattern": `background-image: url('${props2.background.value}')`,
-    "image": `background-image: url('${props2.background.value}'); background-size: cover; background-position: center;`
-  }[props2.background.type] : "";
-  let displayItems = props2.items;
-  if (props2.activeCategory && props2.showCategories) {
-    displayItems = props2.items.filter((item) => item.category === props2.activeCategory);
+  const backgroundStyles = props.background ? {
+    "color": `background-color: ${props.background.value}`,
+    "gradient": `background: ${props.background.value}`,
+    "pattern": `background-image: url('${props.background.value}')`,
+    "image": `background-image: url('${props.background.value}'); background-size: cover; background-position: center;`
+  }[props.background.type] : "";
+  let displayItems = props.items;
+  if (props.activeCategory && props.showCategories) {
+    displayItems = props.items.filter((item) => item.category === props.activeCategory);
   }
   return `
-    <section id="${props2.sectionId || "faq"}" 
-      class="${paddingClass} ${styleConfig.container} ${props2.containerClassName || ""}"
+    <section id="${props.sectionId || "faq"}" 
+      class="${paddingClass} ${styleConfig.container} ${props.containerClassName || ""}"
       style="${backgroundStyles}"
       data-faq-container>
       
       <div class="${maxWidthClass} mx-auto">
-        ${props2.title || props2.subtitle || props2.description ? `
+        ${props.title || props.subtitle || props.description ? `
           <div class="text-center mb-12">
-            ${props2.subtitle ? `
+            ${props.subtitle ? `
               <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-2">
-                ${props2.subtitle}
+                ${props.subtitle}
               </p>
             ` : ""}
-            ${props2.title ? `
+            ${props.title ? `
               <h2 class="text-3xl lg:text-4xl font-bold mb-4 ${styleConfig.heading}">
-                ${props2.title}
+                ${props.title}
               </h2>
             ` : ""}
-            ${props2.description ? `
+            ${props.description ? `
               <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                ${props2.description}
+                ${props.description}
               </p>
             ` : ""}
-            ${props2.showLastUpdated && props2.lastUpdated ? `
+            ${props.showLastUpdated && props.lastUpdated ? `
               <p class="text-sm text-gray-500 dark:text-gray-500 mt-2">
-                Last updated: ${props2.lastUpdated}
+                Last updated: ${props.lastUpdated}
               </p>
             ` : ""}
           </div>
         ` : ""}
         
-        ${generateSearch(props2)}
+        ${generateSearch(props)}
         
-        ${layout === "tabbed" ? generateCategories(props2.categories || [], props2) : ""}
+        ${layout === "tabbed" ? generateCategories(props.categories || [], props) : ""}
         
         <div class="${layoutConfig.container}">
-          ${layout === "sidebar" ? generateCategories(props2.categories || [], props2) : ""}
+          ${layout === "sidebar" ? generateCategories(props.categories || [], props) : ""}
           
           <div class="${layout === "sidebar" ? "lg:col-span-3" : ""} ${gapClass}">
-            ${displayItems.map((item, index) => generateFAQItem(item, props2, index)).join("")}
+            ${displayItems.map((item, index) => generateFAQItem(item, props, index)).join("")}
           </div>
         </div>
         
-        ${props2.showCTA && props2.cta ? `
+        ${props.showCTA && props.cta ? `
           <div class="mt-16 text-center bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 lg:p-12">
             <h3 class="text-2xl font-bold mb-4 ${styleConfig.heading}">
-              ${props2.cta.title}
+              ${props.cta.title}
             </h3>
             <p class="text-gray-600 dark:text-gray-400 mb-6 max-w-2xl mx-auto">
-              ${props2.cta.description}
+              ${props.cta.description}
             </p>
-            <a href="${props2.cta.buttonHref}" 
+            <a href="${props.cta.buttonHref}" 
               class="inline-block px-6 py-3 font-semibold rounded-lg transition-colors
-                ${props2.cta.buttonVariant === "primary" ? "bg-blue-600 text-white hover:bg-blue-700" : props2.cta.buttonVariant === "secondary" ? "bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200" : "border-2 border-blue-600 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20"}">
-              ${props2.cta.buttonText}
+                ${props.cta.buttonVariant === "primary" ? "bg-blue-600 text-white hover:bg-blue-700" : props.cta.buttonVariant === "secondary" ? "bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200" : "border-2 border-blue-600 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20"}">
+              ${props.cta.buttonText}
             </a>
           </div>
         ` : ""}
       </div>
     </section>
     
-    ${generateScript3(props2)}
+    ${generateScript3(props)}
     
     <style>
-      ${props2.highlightOnHover ? `
+      ${props.highlightOnHover ? `
         [data-faq-item]:hover {
           background-color: rgba(59, 130, 246, 0.05);
         }
@@ -6268,9 +6269,9 @@ function interactiveFAQTemplate(props2) {
         color: #2563eb;
       }
       
-      ${props2.responsive?.mobile ? `
+      ${props.responsive?.mobile ? `
         @media (max-width: 640px) {
-          ${props2.responsive.mobile.hideSearch ? "[data-faq-search] { display: none; }" : ""}
+          ${props.responsive.mobile.hideSearch ? "[data-faq-search] { display: none; }" : ""}
         }
       ` : ""}
     </style>
@@ -6972,15 +6973,15 @@ function generateRating(rating, style, ratingStyle) {
   }
   return `<div class="flex gap-1">${stars.join("")}</div>`;
 }
-function generateAuthor2(testimonial, props2, style) {
+function generateAuthor2(testimonial, props, style) {
   return `
     <div class="${style.author} flex items-center gap-4">
-      ${props2.showAvatars !== false && testimonial.avatar ? `
+      ${props.showAvatars !== false && testimonial.avatar ? `
         <img src="${testimonial.avatar}" alt="${testimonial.author}" 
-          class="${style.avatar} ${props2.avatarStyle === "square" ? "" : props2.avatarStyle === "rounded" ? "rounded-lg" : "rounded-full"} object-cover">
+          class="${style.avatar} ${props.avatarStyle === "square" ? "" : props.avatarStyle === "rounded" ? "rounded-lg" : "rounded-full"} object-cover">
       ` : ""}
       
-      <div class="${props2.layout === "single" || props2.layout === "quotes" ? "text-center" : ""}">
+      <div class="${props.layout === "single" || props.layout === "quotes" ? "text-center" : ""}">
         <div class="${style.author}">${testimonial.author}</div>
         
         ${testimonial.role || testimonial.company ? `
@@ -6991,14 +6992,14 @@ function generateAuthor2(testimonial, props2, style) {
           </div>
         ` : ""}
         
-        ${props2.showDates && testimonial.date ? `
+        ${props.showDates && testimonial.date ? `
           <div class="text-xs text-gray-400 dark:text-gray-500 mt-1">
-            ${props2.dateFormat === "relative" ? "Posted " + testimonial.date : testimonial.date}
+            ${props.dateFormat === "relative" ? "Posted " + testimonial.date : testimonial.date}
           </div>
         ` : ""}
       </div>
       
-      ${props2.showVerifiedBadge && testimonial.verified ? `
+      ${props.showVerifiedBadge && testimonial.verified ? `
         <div class="ml-auto">
           <span class="text-green-500 text-sm flex items-center gap-1">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -7011,14 +7012,14 @@ function generateAuthor2(testimonial, props2, style) {
     </div>
   `;
 }
-function generateTestimonialCard(testimonial, props2, index) {
-  const layout = props2.layout || "single";
-  const style = props2.style || "modern";
-  const quoteStyle = props2.quoteStyle || "default";
+function generateTestimonialCard(testimonial, props, index) {
+  const layout = props.layout || "single";
+  const style = props.style || "modern";
+  const quoteStyle = props.quoteStyle || "default";
   const layoutConfig = layoutVariants5[layout];
   const styleConfig = styleVariants5[style];
-  const shadowClass = cardShadowClasses[props2.cardShadow || "md"];
-  const content = props2.maxContentLength && testimonial.content.length > props2.maxContentLength ? testimonial.content.substring(0, props2.maxContentLength) + "..." : testimonial.content;
+  const shadowClass = cardShadowClasses[props.cardShadow || "md"];
+  const content = props.maxContentLength && testimonial.content.length > props.maxContentLength ? testimonial.content.substring(0, props.maxContentLength) + "..." : testimonial.content;
   return `
     <div class="${layoutConfig.item} ${styleConfig.card} ${shadowClass} ${testimonial.className || ""}"
       data-testimonial="${testimonial.id}"
@@ -7032,27 +7033,27 @@ function generateTestimonialCard(testimonial, props2, index) {
         </div>
       ` : ""}
       
-      ${props2.showRatings && testimonial.rating ? `
+      ${props.showRatings && testimonial.rating ? `
         <div class="mb-4">
-          ${generateRating(testimonial.rating, styleConfig.rating, props2.ratingStyle)}
+          ${generateRating(testimonial.rating, styleConfig.rating, props.ratingStyle)}
         </div>
       ` : ""}
       
-      ${props2.showQuoteMarks !== false && layout === "quotes" ? `
+      ${props.showQuoteMarks !== false && layout === "quotes" ? `
         <div class="${styleConfig.quoteMark} -mt-8 -ml-4">"</div>
       ` : ""}
       
       <div class="${layoutConfig.content} ${styleConfig.content} 
         ${quoteStyle === "large" ? "text-xl lg:text-2xl" : quoteStyle === "italic" ? "italic" : quoteStyle === "decorative" ? "font-serif italic text-lg" : ""}">
-        ${props2.showQuoteMarks && layout !== "quotes" ? `
+        ${props.showQuoteMarks && layout !== "quotes" ? `
           <span class="${styleConfig.quote} text-2xl mr-2">"</span>
         ` : ""}
         ${content}
-        ${props2.showQuoteMarks && layout !== "quotes" ? `
+        ${props.showQuoteMarks && layout !== "quotes" ? `
           <span class="${styleConfig.quote} text-2xl ml-2">"</span>
         ` : ""}
         
-        ${props2.showReadMore && props2.maxContentLength && testimonial.content.length > props2.maxContentLength ? `
+        ${props.showReadMore && props.maxContentLength && testimonial.content.length > props.maxContentLength ? `
           <button class="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 text-sm ml-2"
             data-read-more="${testimonial.id}">
             Read more
@@ -7062,9 +7063,9 @@ function generateTestimonialCard(testimonial, props2, index) {
       
       ${layout === "bubbles" ? `<div class="${styleConfig.tail}"></div>` : ""}
       
-      ${generateAuthor2(testimonial, props2, styleConfig)}
+      ${generateAuthor2(testimonial, props, styleConfig)}
       
-      ${props2.showSource && testimonial.source ? `
+      ${props.showSource && testimonial.source ? `
         <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
           <a href="${testimonial.source.url || "#"}" 
             class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2 hover:text-gray-700 dark:hover:text-gray-300"
@@ -7077,8 +7078,8 @@ function generateTestimonialCard(testimonial, props2, index) {
     </div>
   `;
 }
-function generateNavigation(props2) {
-  const navigation = props2.navigation || "both";
+function generateNavigation(props) {
+  const navigation = props.navigation || "both";
   const navConfig = navigationStyles[navigation];
   if (navigation === "none") return "";
   let html = "";
@@ -7101,7 +7102,7 @@ function generateNavigation(props2) {
   if (navConfig.showDots) {
     html += `
       <div class="${navConfig.dotsContainer}" data-carousel-dots>
-        ${props2.testimonials.map((_, index) => `
+        ${props.testimonials.map((_, index) => `
           <button class="${navConfig.dot} ${index === 0 ? navConfig.activeDot : ""}" 
             data-dot="${index}" aria-label="Go to testimonial ${index + 1}"></button>
         `).join("")}
@@ -7111,7 +7112,7 @@ function generateNavigation(props2) {
   if (navConfig.showThumbnails) {
     html += `
       <div class="${navConfig.thumbnailContainer}" data-carousel-thumbnails>
-        ${props2.testimonials.map((testimonial, index) => `
+        ${props.testimonials.map((testimonial, index) => `
           <img src="${testimonial.avatar || "https://via.placeholder.com/48"}" 
             alt="${testimonial.author}"
             class="${navConfig.thumbnail} ${index === 0 ? navConfig.activeThumbnail : ""}"
@@ -7123,38 +7124,38 @@ function generateNavigation(props2) {
   if (navConfig.showNumbers) {
     html += `
       <div class="${navConfig.numberContainer}" data-carousel-numbers>
-        <span data-current>1</span> / <span data-total>${props2.testimonials.length}</span>
+        <span data-current>1</span> / <span data-total>${props.testimonials.length}</span>
       </div>
     `;
   }
   return html;
 }
-function generateStats2(props2) {
-  if (!props2.stats) return "";
+function generateStats2(props) {
+  if (!props.stats) return "";
   return `
     <div class="grid grid-cols-3 gap-6 text-center mb-12">
-      ${props2.stats.totalReviews ? `
+      ${props.stats.totalReviews ? `
         <div>
           <div class="text-3xl font-bold text-gray-900 dark:text-white">
-            ${props2.stats.totalReviews.toLocaleString()}+
+            ${props.stats.totalReviews.toLocaleString()}+
           </div>
           <div class="text-sm text-gray-500 dark:text-gray-400">Reviews</div>
         </div>
       ` : ""}
       
-      ${props2.stats.averageRating ? `
+      ${props.stats.averageRating ? `
         <div>
           <div class="text-3xl font-bold text-gray-900 dark:text-white">
-            ${props2.stats.averageRating}
+            ${props.stats.averageRating}
           </div>
           <div class="text-sm text-gray-500 dark:text-gray-400">Average Rating</div>
         </div>
       ` : ""}
       
-      ${props2.stats.satisfactionRate ? `
+      ${props.stats.satisfactionRate ? `
         <div>
           <div class="text-3xl font-bold text-gray-900 dark:text-white">
-            ${props2.stats.satisfactionRate}
+            ${props.stats.satisfactionRate}
           </div>
           <div class="text-sm text-gray-500 dark:text-gray-400">Satisfaction</div>
         </div>
@@ -7162,11 +7163,11 @@ function generateStats2(props2) {
     </div>
   `;
 }
-function generateScript4(props2) {
-  const autoplay = props2.autoplay;
-  const interval = props2.autoplayInterval || 5e3;
-  const loop = props2.loop !== false;
-  const animation = props2.animation || "slide";
+function generateScript4(props) {
+  const autoplay = props.autoplay;
+  const interval = props.autoplayInterval || 5e3;
+  const loop = props.loop !== false;
+  const animation = props.animation || "slide";
   return `
     <script>
       (function() {
@@ -7228,9 +7229,9 @@ function generateScript4(props2) {
             currentNum.textContent = currentIndex + 1;
           }
           
-          ${props2.onTestimonialChange ? `
-            if (window.${props2.onTestimonialChange}) {
-              window.${props2.onTestimonialChange}(currentIndex, items[currentIndex].dataset.testimonial);
+          ${props.onTestimonialChange ? `
+            if (window.${props.onTestimonialChange}) {
+              window.${props.onTestimonialChange}(currentIndex, items[currentIndex].dataset.testimonial);
             }
           ` : ""}
         }
@@ -7283,12 +7284,12 @@ function generateScript4(props2) {
           thumb.addEventListener('click', () => goToIndex(index));
         });
         
-        ${props2.pauseOnHover ? `
+        ${props.pauseOnHover ? `
           carousel.addEventListener('mouseenter', stopAutoplay);
           carousel.addEventListener('mouseleave', startAutoplay);
         ` : ""}
         
-        ${props2.enableSwipe ? `
+        ${props.enableSwipe ? `
           let touchStartX = 0;
           let touchEndX = 0;
           
@@ -7308,7 +7309,7 @@ function generateScript4(props2) {
           }
         ` : ""}
         
-        ${props2.enableKeyboard ? `
+        ${props.enableKeyboard ? `
           document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft') goToPrev();
             if (e.key === 'ArrowRight') goToNext();
@@ -7322,93 +7323,93 @@ function generateScript4(props2) {
     </script>
   `;
 }
-function testimonialsCarouselTemplate(props2) {
-  const layout = props2.layout || "single";
-  const style = props2.style || "modern";
-  const padding = props2.padding || "lg";
-  const maxWidth = props2.maxWidth || "xl";
-  const spacing = props2.spacing || "normal";
+function testimonialsCarouselTemplate(props) {
+  const layout = props.layout || "single";
+  const style = props.style || "modern";
+  const padding = props.padding || "lg";
+  const maxWidth = props.maxWidth || "xl";
+  const spacing = props.spacing || "normal";
   const layoutConfig = layoutVariants5[layout];
   const styleConfig = styleVariants5[style];
   const paddingClass = paddingPresets3[padding];
   const maxWidthClass = maxWidthClasses3[maxWidth];
   const spacingClass = spacingClasses[spacing];
-  const backgroundStyles = props2.background ? {
-    "color": `background-color: ${props2.background.value}`,
-    "gradient": `background: ${props2.background.value}`,
-    "pattern": `background-image: url('${props2.background.value}')`,
-    "image": `background-image: url('${props2.background.value}'); background-size: cover; background-position: center;`
-  }[props2.background.type] : "";
-  let displayTestimonials = [...props2.testimonials];
-  if (props2.minRating) {
-    displayTestimonials = displayTestimonials.filter((t) => (t.rating || 0) >= props2.minRating);
+  const backgroundStyles = props.background ? {
+    "color": `background-color: ${props.background.value}`,
+    "gradient": `background: ${props.background.value}`,
+    "pattern": `background-image: url('${props.background.value}')`,
+    "image": `background-image: url('${props.background.value}'); background-size: cover; background-position: center;`
+  }[props.background.type] : "";
+  let displayTestimonials = [...props.testimonials];
+  if (props.minRating) {
+    displayTestimonials = displayTestimonials.filter((t) => (t.rating || 0) >= props.minRating);
   }
-  if (props2.highlightFeatured) {
+  if (props.highlightFeatured) {
     displayTestimonials.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   }
-  if (props2.randomize) {
+  if (props.randomize) {
     displayTestimonials.sort(() => Math.random() - 0.5);
   }
   return `
-    <section id="${props2.sectionId || "testimonials"}" 
-      class="${paddingClass} ${styleConfig.container} ${props2.containerClassName || ""}"
+    <section id="${props.sectionId || "testimonials"}" 
+      class="${paddingClass} ${styleConfig.container} ${props.containerClassName || ""}"
       style="${backgroundStyles}"
       data-testimonials-carousel>
       
       <div class="${maxWidthClass} mx-auto">
-        ${props2.title || props2.subtitle || props2.description ? `
+        ${props.title || props.subtitle || props.description ? `
           <div class="text-center mb-12">
-            ${props2.subtitle ? `
+            ${props.subtitle ? `
               <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-2">
-                ${props2.subtitle}
+                ${props.subtitle}
               </p>
             ` : ""}
-            ${props2.title ? `
+            ${props.title ? `
               <h2 class="text-3xl lg:text-4xl font-bold mb-4 text-gray-900 dark:text-white">
-                ${props2.title}
+                ${props.title}
               </h2>
             ` : ""}
-            ${props2.description ? `
+            ${props.description ? `
               <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                ${props2.description}
+                ${props.description}
               </p>
             ` : ""}
           </div>
         ` : ""}
         
-        ${generateStats2(props2)}
+        ${generateStats2(props)}
         
         <div class="${layoutConfig.container} relative">
           <div class="${layoutConfig.wrapper}">
             <div class="${layoutConfig.track} ${spacingClass}" data-carousel-track>
               ${displayTestimonials.map(
-    (testimonial, index) => generateTestimonialCard(testimonial, props2, index)
+    (testimonial, index) => generateTestimonialCard(testimonial, props, index)
   ).join("")}
             </div>
           </div>
           
-          ${generateNavigation(props2)}
+          ${generateNavigation(props)}
         </div>
         
-        ${props2.cta ? `
+        ${props.cta ? `
           <div class="text-center mt-12">
             <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
-              ${props2.cta.text}
+              ${props.cta.text}
             </p>
-            <a href="${props2.cta.buttonUrl}" 
+            <a href="${props.cta.buttonUrl}" 
               class="inline-block px-8 py-3 font-semibold rounded-lg transition-colors
-                ${props2.cta.buttonVariant === "secondary" ? "bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200" : props2.cta.buttonVariant === "outline" ? "border-2 border-blue-600 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20" : "bg-blue-600 text-white hover:bg-blue-700"}">
-              ${props2.cta.buttonText}
+                ${props.cta.buttonVariant === "secondary" ? "bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200" : props.cta.buttonVariant === "outline" ? "border-2 border-blue-600 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20" : "bg-blue-600 text-white hover:bg-blue-700"}">
+              ${props.cta.buttonText}
             </a>
           </div>
         ` : ""}
       </div>
     </section>
     
-    ${generateScript4(props2)}
+    ${generateScript4(props)}
     
     <style>
-      ${props2.parallax ? `
+      ${props.parallax ? `
         [data-testimonials-carousel] {
           position: relative;
         }

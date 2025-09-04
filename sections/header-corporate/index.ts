@@ -384,42 +384,6 @@ export const headerCorporateComponent: NexiteComponent<HeaderCorporateProps> = {
     }
   },
   
-  // Preview configurations
-  previews: [
-    {
-      name: 'Default Corporate',
-      demoProps: {
-        logo: { text: 'TechCorp', tagline: 'Innovation & Excellence' },
-        variant: 'default',
-        style: 'traditional',
-        theme: 'light',
-        topBar: { show: true },
-        showMegaMenu: true
-      }
-    },
-    {
-      name: 'Enterprise',
-      demoProps: {
-        logo: { text: 'Global Enterprises', tagline: 'Worldwide Solutions' },
-        variant: 'enterprise',
-        style: 'modern',
-        theme: 'blue',
-        topBar: { show: true, stockTicker: { symbol: 'GE', price: '$145.32' } },
-        showMegaMenu: true
-      }
-    },
-    {
-      name: 'Financial Services',
-      demoProps: {
-        logo: { text: 'FinanceFirst Bank', tagline: 'Your Trusted Partner' },
-        variant: 'professional',
-        style: 'conservative',
-        theme: 'dark',
-        investorRelations: { show: true },
-        showMegaMenu: true
-      }
-    }
-  ]
 };
 
 export default headerCorporateComponent;

@@ -83,7 +83,7 @@ export const statisticsDashboardComponent: NexiteComponent<StatisticsDashboardPr
     
     difficulty: 'advanced',
     performance: 'optimized',
-    accessibility: 'AAA',
+    accessibility: 'AA',
     browserSupport: 'modern',
     
     related: [],

@@ -100,8 +100,8 @@ class RelatedSanitizer {
       const componentId = idMatch[1];
       
       // Find ai.related array
-      // Look for patterns like: related: [...] or relatedComponents: [...]
-      const relatedPattern = /(?:related|relatedComponents):\s*\[([\s\S]*?)\]/;
+      // Look for patterns like: related: [...]
+      const relatedPattern = /related:\s*\[([\s\S]*?)\]/
       const relatedMatch = content.match(relatedPattern);
       
       if (!relatedMatch) {
@@ -163,7 +163,7 @@ class RelatedSanitizer {
   ): Promise<void> {
     try {
       // Find the related array in the content
-      const relatedPattern = /((?:related|relatedComponents):\s*\[)([\s\S]*?)(\])/;
+      const relatedPattern = /(related:\s*\[)([\s\S]*?)(\])/
       const match = content.match(relatedPattern);
       
       if (!match) return;

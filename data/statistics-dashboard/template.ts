@@ -12,7 +12,6 @@ import {
   chartColorPalettes,
   formatters,
   trendIndicators,
-  widgetIcons,
   chartIcons
 } from './variants';
 
@@ -44,7 +43,7 @@ function formatValue(value: any, format?: string, options?: any): string {
 /**
  * Generate metric widget
  */
-function generateMetricWidget(metric: StatisticMetric, style: any, theme: any): string {
+function generateMetricWidget(metric: StatisticMetric, style: any): string {
   const {
     label,
     value,
@@ -69,7 +68,7 @@ function generateMetricWidget(metric: StatisticMetric, style: any, theme: any): 
                           trendIndicators.neutral;
   
   return `
-    <div class="${metricCardStyles[style || 'default']} ${color ? `bg-gradient-to-br ${color}` : ''} group hover:shadow-xl cursor-pointer">
+    <div class="${metricCardStyles[style as keyof typeof metricCardStyles || 'default']} ${color ? `bg-gradient-to-br ${color}` : ''} group hover:shadow-xl cursor-pointer">
       <div class="flex items-start justify-between mb-4">
         <div>
           ${icon ? `
@@ -166,7 +165,7 @@ function generateChartWidget(chart: ChartData, style: any, theme: any): string {
   const chartId = `chart-${Math.random().toString(36).substr(2, 9)}`;
   
   return `
-    <div class="${chartContainerStyles[style || 'default']}">
+    <div class="${chartContainerStyles[style as keyof typeof chartContainerStyles || 'default']}">
       ${title || subtitle ? `
         <div class="mb-4">
           ${title ? `<h3 class="text-lg font-semibold text-gray-900 dark:text-white">${title}</h3>` : ''}
@@ -178,7 +177,7 @@ function generateChartWidget(chart: ChartData, style: any, theme: any): string {
         <!-- Chart will be rendered here -->
         <div class="flex items-center justify-center h-full">
           <div class="text-center">
-            ${chartIcons[type] || chartIcons.line}
+            ${chartIcons[type as keyof typeof chartIcons] || chartIcons.line}
             <p class="text-sm text-gray-500 mt-2">Chart Loading...</p>
           </div>
         </div>
@@ -428,7 +427,7 @@ function generateActivityWidget(activity: any, style: any, theme: any): string {
     groupByDate
   } = activity;
   
-  const activityClass = activityStyles[activityStyle];
+  const activityClass = activityStyles[activityStyle as keyof typeof activityStyles || 'feed'];
   
   return `
     <div class="${activityClass}">
@@ -491,7 +490,7 @@ function generateWidget(widget: DashboardWidget, theme: any): string {
   let content = '';
   switch (type) {
     case 'metric':
-      content = widget.metric ? generateMetricWidget(widget.metric, style.background, theme) : '';
+      content = widget.metric ? generateMetricWidget(widget.metric, style.background) : '';
       break;
     case 'chart':
       content = widget.chart ? generateChartWidget(widget.chart, style.background, theme) : '';

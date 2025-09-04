@@ -2369,8 +2369,7 @@ var sampleCharts = [
     config: {
       showLegend: false,
       showGrid: true,
-      smooth: true,
-      animated: true
+      smooth: true
     },
     refreshRate: 1e3,
     maxDataPoints: 60,
@@ -2758,7 +2757,7 @@ var generatePerformanceTable = (metrics) => {
                   </span>
                 </td>
                 <td class="text-center py-3">
-                  <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full ${performanceColors[metric.health]}">
+                  <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full ${performanceColors[metric.health] || performanceColors.degraded}">
                     ${metric.health}
                   </span>
                 </td>
@@ -2937,8 +2936,7 @@ var realtimeAnalyticsDashboardTemplate = (props) => {
     funnels = [],
     events = [],
     theme = "light",
-    realtime = true,
-    animations: enableAnimations = true
+    realtime = true
   } = props;
   return `
     <div class="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors" data-theme="${theme}">
@@ -3132,8 +3130,7 @@ var fullRealtimeAnalytics = {
       config: {
         showLegend: true,
         showGrid: true,
-        smooth: true,
-        animated: true
+        smooth: true
       },
       refreshRate: 1e3,
       maxDataPoints: 60,
@@ -4080,7 +4077,6 @@ var realtimeAnalyticsDashboardComponent = {
             showLegend: true,
             showGrid: true,
             smooth: true,
-            animated: true,
             gradient: true
           },
           refreshRate: 1e3,

@@ -1,0 +1,39 @@
+# Source files (only dist is published)
+src/
+scripts/
+*.ts
+*.tsx
+!dist/**/*
+
+# Ecommerce hooks should not be published
+ecommerce/hooks/
+
+# Test files
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+
+# Config files
+tsconfig*.json
+.eslintrc*
+.prettierrc*
+*.config.ts
+*.config.js
+
+# Development files
+node_modules/
+.git/
+.github/
+.vscode/
+.idea/
+
+# Build artifacts not in dist
+build/
+coverage/
+
+# Documentation source
+docs/
+
+# Examples
+examples/

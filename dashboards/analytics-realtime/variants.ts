@@ -217,8 +217,7 @@ export const sampleCharts: LiveChart[] = [
     config: {
       showLegend: false,
       showGrid: true,
-      smooth: true,
-      animated: true
+      smooth: true
     },
     refreshRate: 1000,
     maxDataPoints: 60,

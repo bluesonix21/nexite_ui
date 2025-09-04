@@ -331,61 +331,6 @@ export const headerGradientComponent: NexiteComponent<HeaderGradientProps> = {
     }
   },
   
-  // Preview configurations
-  previews: [
-    {
-      name: 'Startup Modern',
-      demoProps: {
-        variant: 'vibrant',
-        style: 'linear',
-        theme: 'sunset',
-        gradient: {
-          background: {
-            enabled: true,
-            colors: ['purple-600', 'pink-600', 'orange-600'],
-            animated: true
-          }
-        },
-        logo: { text: 'StartupCo', subtitle: 'Innovation First' },
-        navigation: [
-          { label: 'Product', url: '/product' },
-          { label: 'Pricing', url: '/pricing' },
-          { label: 'About', url: '/about' }
-        ],
-        cta: { text: 'Get Started', style: 'gradient' }
-      }
-    },
-    {
-      name: 'Creative Agency',
-      demoProps: {
-        variant: 'mesh',
-        style: 'mesh',
-        theme: 'cosmic',
-        effects: { glow: true, particles: true },
-        logo: { text: 'Creative Co', animation: 'shimmer' },
-        navigation: [
-          { label: 'Portfolio', url: '/work' },
-          { label: 'Services', url: '/services' },
-          { label: 'Contact', url: '/contact' }
-        ]
-      }
-    },
-    {
-      name: 'Tech Minimal',
-      demoProps: {
-        variant: 'subtle',
-        style: 'linear',
-        theme: 'ocean',
-        transparent: true,
-        logo: { text: 'TechFlow' },
-        navigation: [
-          { label: 'Platform', url: '/platform' },
-          { label: 'Solutions', url: '/solutions' },
-          { label: 'Resources', url: '/resources' }
-        ]
-      }
-    }
-  ]
 };
 
 // Export as default for compatibility

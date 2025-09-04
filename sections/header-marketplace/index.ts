@@ -419,7 +419,7 @@ export const headerMarketplaceComponent: NexiteComponent<HeaderMarketplaceProps>
     variants: ['ecommerce', 'services', 'digital', 'community', 'enterprise'],
     difficulty: 'intermediate',
     performance: 'optimized',
-    accessibility: 'AAA',
+    accessibility: 'AA',
     browserSupport: 'modern',
     related: [],
     intents: ['marketplace header', 'ecommerce navigation', 'platform header'],
@@ -435,62 +435,6 @@ export const headerMarketplaceComponent: NexiteComponent<HeaderMarketplaceProps>
     ]
   },
   
-  // Preview configurations
-  previews: [
-    {
-      name: 'Electronics Store',
-      demoProps: {
-        variant: 'ecommerce',
-        style: 'modern',
-        logo: { text: 'ElectroMarket', icon: '⚡' },
-        categories: [
-          { name: 'Smartphones', icon: '📱', count: 1234, featured: true },
-          { name: 'Laptops', icon: '💻', count: 789 },
-          { name: 'Gaming', icon: '🎮', count: 456 }
-        ],
-        cart: { count: 3, total: '$1,299.97' },
-        promotion: { enabled: true, text: '🔥 Black Friday Sale - Up to 70% Off!' },
-        search: { enabled: true, placeholder: 'Search electronics...' }
-      }
-    },
-    {
-      name: 'Fashion Marketplace',
-      demoProps: {
-        variant: 'community',
-        style: 'vibrant',
-        logo: { text: 'StyleHub', icon: '👗' },
-        categories: [
-          { name: 'Women\'s Fashion', icon: '👗', count: 2345 },
-          { name: 'Men\'s Fashion', icon: '👔', count: 1890 },
-          { name: 'Accessories', icon: '👜', count: 678 }
-        ],
-        wishlist: { enabled: true, count: 24 },
-        sellerTools: { enabled: true },
-        featuredDeals: {
-          enabled: true,
-          items: [
-            { title: 'Summer Collection', discount: '50% OFF', endTime: '3 days' }
-          ]
-        }
-      }
-    },
-    {
-      name: 'Service Platform',
-      demoProps: {
-        variant: 'services',
-        style: 'professional',
-        logo: { text: 'ServicePro', icon: '🔧' },
-        categories: [
-          { name: 'Home Services', icon: '🏠', count: 567 },
-          { name: 'Digital Services', icon: '💻', count: 890 },
-          { name: 'Consulting', icon: '💼', count: 234 }
-        ],
-        user: { mode: 'both' },
-        messages: { enabled: true, count: 5 },
-        trustBadges: { enabled: true }
-      }
-    }
-  ]
 };
 
 export default headerMarketplaceComponent;

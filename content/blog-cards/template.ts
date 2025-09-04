@@ -12,6 +12,7 @@ import {
   themeConfigs,
   skeletonStyles
 } from './variants';
+import { escapeHtml, sanitizeUrl, escapeAttr } from '../../utils/html-escape';
 
 /**
  * Format date based on format type
@@ -50,29 +51,29 @@ function generateAuthor(author: any, display: string = 'both', theme: any): stri
   
   if (display === 'avatar') {
     return author.avatar ? `
-      <img src="${author.avatar}" alt="${author.name}" class="w-8 h-8 rounded-full" />
+      <img src="${sanitizeUrl(author.avatar)}" alt="${escapeAttr(author.name)}" class="w-8 h-8 rounded-full" />
     ` : `
       <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-semibold">
-        ${author.name ? author.name.charAt(0).toUpperCase() : 'A'}
+        ${escapeHtml(author.name ? author.name.charAt(0).toUpperCase() : 'A')}
       </div>
     `;
   }
   
   if (display === 'name') {
-    return `<span class="text-sm ${theme.muted}">${author.name}</span>`;
+    return `<span class="text-sm ${theme.muted}">${escapeHtml(author.name)}</span>`;
   }
   
   // Both
   return `
     <div class="flex items-center gap-2">
       ${author.avatar ? `
-        <img src="${author.avatar}" alt="${author.name}" class="w-6 h-6 rounded-full" />
+        <img src="${sanitizeUrl(author.avatar)}" alt="${escapeAttr(author.name)}" class="w-6 h-6 rounded-full" />
       ` : `
         <div class="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-xs font-semibold">
-          ${author.name ? author.name.charAt(0).toUpperCase() : 'A'}
+          ${escapeHtml(author.name ? author.name.charAt(0).toUpperCase() : 'A')}
         </div>
       `}
-      <span class="text-sm ${theme.muted}">${author.name}</span>
+      <span class="text-sm ${theme.muted}">${escapeHtml(author.name)}</span>
     </div>
   `;
 }
@@ -145,15 +146,19 @@ function generateBadges(post: BlogPost): string {
 /**
  * Generate card image
  */
-function generateCardImage(post: BlogPost, style: any, layout: any): string {
-  const image = post.image || post.thumbnail || 'https://via.placeholder.com/600x400';
+function generateCardImage(post: BlogPost, style: any, layout: any, lazyLoad: boolean = false): string {
+  const image = sanitizeUrl(post.image || post.thumbnail || 'https://via.placeholder.com/600x400');
+  const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"%3E%3Crect fill="%23e2e8f0" width="600" height="400"/%3E%3C/svg%3E';
   
   if (style.imagePosition === 'none') return '';
   
   if (style.imagePosition === 'background') {
     return `
       <div class="absolute inset-0 z-0">
-        <img src="${image}" alt="${post.title}" class="w-full h-full object-cover" />
+        <img ${lazyLoad ? `src="${placeholder}" data-src="${image}"` : `src="${image}"`} 
+             alt="${escapeAttr(post.title)}" 
+             class="w-full h-full object-cover" 
+             ${!lazyLoad ? 'loading="lazy"' : ''} />
         ${style.gradientOverlay ? `
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
         ` : ''}
@@ -161,29 +166,34 @@ function generateCardImage(post: BlogPost, style: any, layout: any): string {
     `;
   }
   
-  const aspectClasses = {
+  const aspectClasses: Record<'square' | 'video' | 'portrait' | 'landscape' | 'auto', string> = {
     square: 'aspect-square',
     video: 'aspect-video',
     portrait: 'aspect-[3/4]',
     landscape: 'aspect-[4/3]',
     auto: ''
   };
-  const aspectClass = aspectClasses[layout.aspectRatio || 'video'];
+  const aspectRatio = (layout.aspectRatio as keyof typeof aspectClasses) || 'video';
+  const aspectClass = aspectClasses[aspectRatio];
   
-  const sizeClasses = {
+  const sizeClasses: Record<'sm' | 'md' | 'lg' | 'full' | 'cover', string> = {
     sm: 'h-32',
     md: 'h-48',
     lg: 'h-64',
     full: 'h-full',
     cover: 'h-80'
   };
-  const sizeClass = style.imageSize === 'full' || style.imageSize === 'cover' ? sizeClasses[style.imageSize] : '';
+  const imageSize = style.imageSize as keyof typeof sizeClasses;
+  const sizeClass = (imageSize === 'full' || imageSize === 'cover') && sizeClasses[imageSize] ? sizeClasses[imageSize] : '';
   
   return `
     <div class="relative overflow-hidden ${aspectClass} ${sizeClass} ${style.imagePosition === 'left' || style.imagePosition === 'right' ? 'flex-shrink-0 w-1/3' : ''}">
-      <img src="${image}" alt="${post.title}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
+      <img ${lazyLoad ? `src="${placeholder}" data-src="${image}"` : `src="${image}"`} 
+           alt="${escapeAttr(post.title)}" 
+           class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" 
+           ${!lazyLoad ? 'loading="lazy"' : ''} />
       ${post.format && post.format !== 'standard' ? `
-        <div class="absolute top-4 right-4 p-2 bg-black/50 text-white rounded-full">
+        <div class="absolute top-4 right-4 p-2 bg-black/50 text-white rounded-full" aria-label="${escapeAttr(post.format)} format">
           ${formatIcons[post.format]}
         </div>
       ` : ''}
@@ -250,27 +260,29 @@ function generateBlogCard(post: BlogPost, props: BlogCardsProps, index: number, 
   return `
     <article class="${cardClasses} group relative" 
              style="${animationDelay}"
-             data-post-id="${post.id}"
-             ${interaction.clickable ? `onclick="window.open('${post.url}', '${interaction.openInNewTab ? '_blank' : '_self'}')"` : ''}>
+             data-post-id="${escapeAttr(post.id)}"
+             ${interaction.clickable ? `onclick="window.open('${sanitizeUrl(post.url)}', '${interaction.openInNewTab ? '_blank' : '_self'}')"` : ''}
+             role="article"
+             tabindex="${interaction.clickable ? '0' : '-1'}">
       
       ${generateBadges(post)}
       
-      ${style.imagePosition === 'background' ? generateCardImage(post, style, layout) : ''}
+      ${style.imagePosition === 'background' ? generateCardImage(post, style, layout, interaction?.lazyLoad) : ''}
       
       ${style.imagePosition === 'left' ? `
         <div class="flex gap-6">
-          ${generateCardImage(post, style, layout)}
+          ${generateCardImage(post, style, layout, interaction?.lazyLoad)}
           <div class="flex-1">
       ` : ''}
       
-      ${style.imagePosition === 'top' ? generateCardImage(post, style, layout) : ''}
+      ${style.imagePosition === 'top' ? generateCardImage(post, style, layout, interaction?.lazyLoad) : ''}
       
       <div class="${style.imagePosition === 'background' ? 'relative z-10' : ''} p-6">
         ${display.showCategories && post.categories?.length ? `
           <div class="flex flex-wrap gap-2 mb-3">
             ${post.categories.map(cat => `
               <span class="text-xs font-semibold uppercase tracking-wider ${themeConfig.accent}">
-                ${cat}
+                ${escapeHtml(cat)}
               </span>
             `).join('')}
           </div>
@@ -278,13 +290,13 @@ function generateBlogCard(post: BlogPost, props: BlogCardsProps, index: number, 
         
         ${display.showTitle !== false ? `
           <h3 class="text-xl font-bold ${themeConfig.text} mb-2 line-clamp-${display.titleLines || 2} group-hover:text-primary transition-colors">
-            ${post.title}
+            ${escapeHtml(post.title)}
           </h3>
         ` : ''}
         
         ${display.showExcerpt && post.excerpt ? `
           <p class="${themeConfig.muted} mb-4 line-clamp-3">
-            ${post.excerpt.substring(0, display.excerptLength || 150)}${post.excerpt.length > (display.excerptLength || 150) ? '...' : ''}
+            ${escapeHtml(post.excerpt.substring(0, display.excerptLength || 150))}${post.excerpt.length > (display.excerptLength || 150) ? '...' : ''}
           </p>
         ` : ''}
         
@@ -292,7 +304,7 @@ function generateBlogCard(post: BlogPost, props: BlogCardsProps, index: number, 
           <div class="flex flex-wrap gap-2 mb-4">
             ${post.tags.slice(0, display.maxTags || 3).map(tag => `
               <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-xs rounded">
-                #${tag}
+                #${escapeHtml(tag)}
               </span>
             `).join('')}
             ${post.tags.length > (display.maxTags || 3) ? `
@@ -315,7 +327,7 @@ function generateBlogCard(post: BlogPost, props: BlogCardsProps, index: number, 
             
             ${display.showReadingTime && post.readingTime ? `
               <span class="text-sm ${themeConfig.muted}">
-                ${post.readingTime}
+                ${escapeHtml(post.readingTime)}
               </span>
             ` : ''}
           </div>
@@ -326,14 +338,20 @@ function generateBlogCard(post: BlogPost, props: BlogCardsProps, index: number, 
         ${interaction.shareable || interaction.bookmarkable ? `
           <div class="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
             ${interaction.bookmarkable ? `
-              <button class="p-2 bg-white/90 dark:bg-gray-800/90 rounded-full hover:bg-white dark:hover:bg-gray-800 transition-colors" onclick="event.stopPropagation()">
+              <button class="p-2 bg-white/90 dark:bg-gray-800/90 rounded-full hover:bg-white dark:hover:bg-gray-800 transition-colors" 
+                      data-bookmark="true"
+                      aria-label="Bookmark this post"
+                      onclick="event.stopPropagation()">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
                 </svg>
               </button>
             ` : ''}
             ${interaction.shareable ? `
-              <button class="p-2 bg-white/90 dark:bg-gray-800/90 rounded-full hover:bg-white dark:hover:bg-gray-800 transition-colors" onclick="event.stopPropagation()">
+              <button class="p-2 bg-white/90 dark:bg-gray-800/90 rounded-full hover:bg-white dark:hover:bg-gray-800 transition-colors" 
+                      data-share="true"
+                      aria-label="Share this post"
+                      onclick="event.stopPropagation()">
                 ${statIcons.shares}
               </button>
             ` : ''}
@@ -342,7 +360,7 @@ function generateBlogCard(post: BlogPost, props: BlogCardsProps, index: number, 
       </div>
       
       ${style.imagePosition === 'right' ? `
-        ${generateCardImage(post, style, layout)}
+        ${generateCardImage(post, style, layout, interaction?.lazyLoad)}
       ` : ''}
       
       ${style.imagePosition === 'left' ? `
@@ -385,7 +403,9 @@ function generateFilters(filters: any, theme: any): string {
         <div class="mb-4">
           <input
             type="search"
-            placeholder="${filters.searchPlaceholder || 'Search posts...'}"
+            placeholder="${escapeAttr(filters.searchPlaceholder || 'Search posts...')}"
+            data-search="true"
+            aria-label="Search posts"
             class="w-full px-4 py-2 border ${theme.border} rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
@@ -395,17 +415,17 @@ function generateFilters(filters: any, theme: any): string {
         <div class="mb-4">
           <h4 class="font-semibold ${theme.text} mb-2">Categories</h4>
           <div class="flex flex-wrap gap-2">
-            <button class="px-3 py-1 bg-primary text-white rounded-full text-sm">All</button>
-            <button class="px-3 py-1 ${theme.hover} rounded-full text-sm">Technology</button>
-            <button class="px-3 py-1 ${theme.hover} rounded-full text-sm">Design</button>
-            <button class="px-3 py-1 ${theme.hover} rounded-full text-sm">Business</button>
+            <button class="px-3 py-1 bg-primary text-white rounded-full text-sm" data-category="all" aria-pressed="true">All</button>
+            <button class="px-3 py-1 ${theme.hover} rounded-full text-sm" data-category="technology" aria-pressed="false">Technology</button>
+            <button class="px-3 py-1 ${theme.hover} rounded-full text-sm" data-category="design" aria-pressed="false">Design</button>
+            <button class="px-3 py-1 ${theme.hover} rounded-full text-sm" data-category="business" aria-pressed="false">Business</button>
           </div>
         </div>
       ` : ''}
       
       ${filters.sortOptions ? `
         <div class="mb-4">
-          <select class="px-4 py-2 border ${theme.border} rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+          <select class="px-4 py-2 border ${theme.border} rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" data-sort="true" aria-label="Sort posts">
             <option value="date">Latest</option>
             <option value="views">Most Viewed</option>
             <option value="likes">Most Liked</option>
@@ -423,12 +443,13 @@ function generateFilters(filters: any, theme: any): string {
 function generatePagination(pagination: any, theme: any): string {
   if (!pagination?.enabled) return '';
   
-  const alignmentClasses = {
+  const alignmentClasses: Record<'left' | 'center' | 'right', string> = {
     left: 'justify-start',
     center: 'justify-center',
     right: 'justify-end'
   };
-  const alignmentClass = alignmentClasses[pagination.alignment || 'center'];
+  const alignment = (pagination.alignment as keyof typeof alignmentClasses) || 'center';
+  const alignmentClass = alignmentClasses[alignment];
   
   if (pagination.type === 'loadmore') {
     return `
@@ -480,8 +501,6 @@ export const blogCardsTemplate = (props: BlogCardsProps): string => {
     subtitle,
     description,
     layout = { type: 'grid' },
-    style = { variant: 'modern' },
-    display = {},
     interaction = { clickable: true },
     filters,
     pagination,
@@ -532,14 +551,14 @@ export const blogCardsTemplate = (props: BlogCardsProps): string => {
                 <div class="text-6xl mb-4">${emptyState.icon}</div>
               ` : ''}
               <h3 class="text-2xl font-bold ${themeConfig.text} mb-2">
-                ${emptyState.title || 'No posts found'}
+                ${escapeHtml(emptyState.title || 'No posts found')}
               </h3>
               <p class="${themeConfig.muted} mb-6">
-                ${emptyState.description || 'There are no posts to display at the moment.'}
+                ${escapeHtml(emptyState.description || 'There are no posts to display at the moment.')}
               </p>
               ${emptyState.action ? `
-                <a href="${emptyState.action.url}" class="inline-block px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
-                  ${emptyState.action.text}
+                <a href="${sanitizeUrl(emptyState.action.url)}" class="inline-block px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                  ${escapeHtml(emptyState.action.text)}
                 </a>
               ` : ''}
             </div>
@@ -567,19 +586,19 @@ export const blogCardsTemplate = (props: BlogCardsProps): string => {
           <div class="text-center mb-12">
             ${title ? `
               <h2 class="text-3xl sm:text-4xl font-bold ${themeConfig.text} mb-4">
-                ${title}
+                ${escapeHtml(title)}
               </h2>
             ` : ''}
             
             ${subtitle ? `
               <p class="text-xl ${themeConfig.accent} mb-2">
-                ${subtitle}
+                ${escapeHtml(subtitle)}
               </p>
             ` : ''}
             
             ${description ? `
               <p class="${themeConfig.muted} max-w-2xl mx-auto">
-                ${description}
+                ${escapeHtml(description)}
               </p>
             ` : ''}
           </div>
@@ -792,6 +811,13 @@ export const blogCardsTemplate = (props: BlogCardsProps): string => {
               const postId = btn.closest('article').dataset.postId;
               console.log('Share post:', postId);
             });
+            btn.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                btn.click();
+              }
+            });
           });
         ` : ''}
         
@@ -802,6 +828,14 @@ export const blogCardsTemplate = (props: BlogCardsProps): string => {
               e.stopPropagation();
               const postId = btn.closest('article').dataset.postId;
               console.log('Bookmark post:', postId);
+              btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+            });
+            btn.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                btn.click();
+              }
             });
           });
         ` : ''}
@@ -813,6 +847,17 @@ export const blogCardsTemplate = (props: BlogCardsProps): string => {
             btn.addEventListener('click', () => {
               const category = btn.dataset.category;
               console.log('Filter by category:', category);
+              // Update aria-pressed states
+              section.querySelectorAll('[data-category]').forEach(b => {
+                b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+                if (b === btn) {
+                  b.classList.add('bg-primary', 'text-white');
+                  b.classList.remove('${theme.hover}'.split(' ')[0]);
+                } else {
+                  b.classList.remove('bg-primary', 'text-white');
+                  b.classList.add('${theme.hover}'.split(' ')[0]);
+                }
+              });
             });
           });
           

@@ -11,6 +11,11 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./registry": {
+      "types": "./dist/registry/index.d.ts",
+      "import": "./dist/registry/index.js",
+      "default": "./dist/registry/index.js"
+    },
     "./content": {
       "types": "./dist/content/index.d.ts",
       "import": "./dist/content/index.js",
@@ -84,6 +89,7 @@
     "validate:components": "tsx scripts/validate-components.ts",
     "registry:report": "tsx scripts/registry-report.ts",
     "docs:sync": "tsx scripts/sync-docs.ts",
+    "smoke": "node scripts/smoke.js",
     "ci": "npm run typecheck && npm run lint && npm run validate:components",
     "prepublishOnly": "npm run ci && npm run build"
   },
@@ -91,7 +97,8 @@
     "ui",
     "components",
     "typescript",
-    "react",
+    "html",
+    "templates",
     "nexite"
   ],
   "author": "Nexite Team",
@@ -111,10 +118,6 @@
     "tsup": "^8.5.0",
     "tsx": "^4.19.2",
     "typescript": "^5.0.0"
-  },
-  "peerDependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
   },
   "engines": {
     "node": ">=18.0.0"

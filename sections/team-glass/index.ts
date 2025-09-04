@@ -80,7 +80,7 @@ export const teamGlassComponent: NexiteComponent<TeamGlassProps> = {
     
     difficulty: 'intermediate',
     performance: 'optimized',
-    accessibility: 'AAA',
+    accessibility: 'AA',
     browserSupport: 'modern',
     
     related: [
